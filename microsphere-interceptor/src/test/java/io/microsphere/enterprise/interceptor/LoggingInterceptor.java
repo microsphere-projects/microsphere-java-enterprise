@@ -21,6 +21,8 @@ import javax.interceptor.InvocationContext;
 import java.lang.reflect.Method;
 import java.util.logging.Logger;
 
+import static java.util.logging.Logger.getLogger;
+
 /**
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since
@@ -31,14 +33,14 @@ public class LoggingInterceptor extends AnnotatedInterceptor<Logging> {
 
     @Override
     protected Object intercept(InvocationContext context, Logging logging) throws Throwable {
-        Logger logger = Logger.getLogger(logging.name());
+        Logger logger = getLogger(logging.name());
         logger.info((String) context.getParameters()[0]);
         return context.proceed();
     }
 
     @Override
     protected void beforePostConstruct(Object target, Method method) throws Throwable {
-        Logger logger = Logger.getLogger(getClass().getName());
+        Logger logger = getLogger(getClass().getName());
         logger.info("target: " + target.getClass().getName());
         logger.info("method: " + method.getName());
     }

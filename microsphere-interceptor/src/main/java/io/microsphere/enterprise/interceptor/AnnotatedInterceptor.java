@@ -38,6 +38,7 @@ import static io.microsphere.reflect.TypeUtils.resolveTypeArguments;
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static java.util.logging.Level.SEVERE;
+import static java.util.logging.Logger.getLogger;
 
 /**
  * The abstract annotated {@link javax.interceptor.Interceptor @Interceptor} class
@@ -49,7 +50,7 @@ import static java.util.logging.Level.SEVERE;
 public abstract class AnnotatedInterceptor<A extends Annotation> implements Interceptor, Prioritized {
 
 
-    private final Logger logger = Logger.getLogger(getClass().getName());
+    private final Logger logger = getLogger(getClass().getName());
 
     private final InterceptorManager interceptorManager;
 

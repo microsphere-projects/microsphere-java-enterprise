@@ -21,6 +21,8 @@ import javax.interceptor.Interceptor;
 import javax.interceptor.InvocationContext;
 import java.util.logging.Logger;
 
+import static java.util.logging.Logger.getLogger;
+
 /**
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since
@@ -31,7 +33,7 @@ public class ExtLoggingInterceptor extends LoggingInterceptor {
 
     @PostConstruct
     public void postConstruct(InvocationContext context) throws Exception {
-        Logger logger = Logger.getLogger(getClass().getName());
+        Logger logger = getLogger(getClass().getName());
         logger.info("postConstruct");
     }
 }

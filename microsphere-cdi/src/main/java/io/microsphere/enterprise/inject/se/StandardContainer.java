@@ -30,6 +30,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.logging.Logger;
 
+import static java.util.logging.Logger.getLogger;
 
 /**
  * Standard {@link SeContainer} implementation
@@ -39,7 +40,7 @@ import java.util.logging.Logger;
  */
 public class StandardContainer implements SeContainer {
 
-    private final Logger logger = Logger.getLogger(getClass().getName());
+    private final Logger logger = getLogger(getClass().getName());
 
     private boolean running;
 

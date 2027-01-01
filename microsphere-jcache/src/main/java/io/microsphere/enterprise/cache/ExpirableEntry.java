@@ -20,6 +20,7 @@ import javax.cache.Cache;
 import java.io.Serializable;
 import java.util.Map;
 
+import static java.lang.System.currentTimeMillis;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -77,7 +78,7 @@ public class ExpirableEntry<K, V> implements Cache.Entry<K, V>, Serializable {
     }
 
     public long getExpiredTime() {
-        return getTimestamp() - System.currentTimeMillis();
+        return getTimestamp() - currentTimeMillis();
     }
 
     @Override

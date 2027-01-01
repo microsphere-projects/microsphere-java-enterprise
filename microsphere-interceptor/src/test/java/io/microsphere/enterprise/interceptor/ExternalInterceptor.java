@@ -24,6 +24,8 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.logging.Logger;
 
+import static java.util.logging.Logger.getLogger;
+
 /**
  * External {@link Interceptor @Interceptor}
  *
@@ -33,7 +35,7 @@ import java.util.logging.Logger;
 @Interceptor
 public class ExternalInterceptor {
 
-    private final Logger logger = Logger.getLogger(getClass().getName());
+    private final Logger logger = getLogger(getClass().getName());
 
     private Set<String> methodNames = new LinkedHashSet<>();
 

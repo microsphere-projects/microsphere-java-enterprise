@@ -28,6 +28,7 @@ import java.io.ObjectOutputStream;
 import java.util.logging.Logger;
 
 import static java.lang.String.format;
+import static java.util.logging.Logger.getLogger;
 
 /**
  * File-based {@link FallbackStorage}
@@ -39,7 +40,7 @@ public class FileFallbackStorage extends AbstractFallbackStorage<Object, Object>
 
     private static final File CACHE_FALLBACK_DIRECTORY = new File(".cache/fallback/");
 
-    private final Logger logger = Logger.getLogger(getClass().getName());
+    private final Logger logger = getLogger(getClass().getName());
 
     public FileFallbackStorage() {
         super(Integer.MAX_VALUE);

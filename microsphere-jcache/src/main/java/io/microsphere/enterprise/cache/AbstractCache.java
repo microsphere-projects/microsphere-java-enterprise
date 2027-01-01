@@ -64,8 +64,10 @@ import static io.microsphere.enterprise.cache.event.GenericCacheEntryEvent.updat
 import static io.microsphere.enterprise.cache.management.DummyCacheStatistics.INSTANCE;
 import static io.microsphere.enterprise.cache.management.ManagementUtils.registerMBeansIfRequired;
 import static io.microsphere.enterprise.cache.processor.MutableEntryAdapter.of;
+import static java.lang.System.currentTimeMillis;
 import static java.util.concurrent.CompletableFuture.runAsync;
 import static java.util.concurrent.ForkJoinPool.commonPool;
+import static java.util.logging.Logger.getLogger;
 
 /**
  * The abstract non-thread-safe implementation of {@link Cache}
@@ -75,7 +77,7 @@ import static java.util.concurrent.ForkJoinPool.commonPool;
  */
 public abstract class AbstractCache<K, V> implements Cache<K, V> {
 
-    protected final Logger logger = Logger.getLogger(getClass().getName());
+    protected final Logger logger = getLogger(getClass().getName());
 
     private final CacheManager cacheManager;
 
@@ -118,8 +120,8 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
     /**
      * Determines if the {@link Cache} contains an entry for the specified key.
      * <p>
-     * More formally, returns <tt>true</tt> if and only if this cache contains a
-     * mapping for a key <tt>k</tt> such that <tt>key.equals(k)</tt>.
+     * More formally, returns {@code true} if and only if this cache contains a
+     * mapping for a key {@code k} such that {@code key.equals(k)}.
      * (There can be at most one such mapping.)</p>
      * <p>
      * If the cache is configured read-through the associated {@link CacheLoader}
@@ -133,12 +135,11 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      *     <li>No {@link ExpiryPolicy#getExpiryForUpdate}</li>
      * </ul>
      *
-     * @param key key whose presence in this cache is to be tested.
-     * @param key the specified key
-     * @return
+     * @param key the key whose presence in this cache is to be tested
+     * @return {@code true} if this cache contains a mapping for the specified key
      * @throws NullPointerException  if key is null
      * @throws IllegalStateException if the cache is {@link #isClosed()}
-     * @throws CacheException        it there is a problem checking the mapping
+     * @throws CacheException        if there is a problem checking the mapping
      * @throws ClassCastException    if the implementation is configured to perform
      *                               runtime-type-checking, and the key or value
      *                               types are incompatible with those that have been
@@ -159,14 +160,13 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * <p>
      * Current method calls the methods of {@link ExpiryPolicy}:
      * <ul>
-     *     <li>No {@link ExpiryPolicy#getExpiryForCreation} ({@link #loadValue(Object, boolean) unless read-though caused a load)}</li>
+     *     <li>No {@link ExpiryPolicy#getExpiryForCreation} ({@link #loadValue(Object, boolean)} unless read-through causes a load)</li>
      *     <li>Yes {@link ExpiryPolicy#getExpiryForAccess}</li>
      *     <li>No {@link ExpiryPolicy#getExpiryForUpdate}</li>
      * </ul>
      *
      * @param key the key whose associated value is to be returned
-     * @param key the specified key
-     * @return the element, or null, if it does not exist.
+     * @return the element, or {@code null} if it does not exist
      * @throws IllegalStateException if the cache is {@link #isClosed()}
      * @throws NullPointerException  if the key is null
      * @throws CacheException        if there is a problem fetching the value
@@ -181,7 +181,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
         requireKeyNotNull(key);
         ExpirableEntry<K, V> entry = null;
         V value = null;
-        long startTime = System.currentTimeMillis();
+        long startTime = currentTimeMillis();
         try {
             entry = getEntry(key);
             if (handleExpiryPolicyForAccess(entry)) {
@@ -200,7 +200,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
                 cacheStatistics.cacheHits();
             }
             cacheStatistics.cacheGets();
-            cacheStatistics.cacheGetsTime(System.currentTimeMillis() - startTime);
+            cacheStatistics.cacheGetsTime(currentTimeMillis() - startTime);
         }
 
         return value;
@@ -218,7 +218,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * <p>
      * Current method calls the methods of {@link ExpiryPolicy}:
      * <ul>
-     *     <li>No {@link ExpiryPolicy#getExpiryForCreation} ({@link #loadValue(Object, boolean) unless read-though caused a load)}</li>
+     *     <li>No {@link ExpiryPolicy#getExpiryForCreation} ({@link #loadValue(Object, boolean)} unless read-through causes a load)</li>
      *     <li>Yes {@link ExpiryPolicy#getExpiryForAccess}</li>
      *     <li>No {@link ExpiryPolicy#getExpiryForUpdate}</li>
      * </ul>
@@ -250,9 +250,9 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * <p>
      * If the cache previously contained a mapping for
      * the key, the old value is replaced by the specified value.  (A cache
-     * <tt>c</tt> is said to contain a mapping for a key <tt>k</tt> if and only
+     * {@code c} is said to contain a mapping for a key {@code k} if and only
      * if {@link #containsKey(Object) c.containsKey(k)} would return
-     * <tt>true</tt>.)
+     * {@code true}.)
      * <p>
      * The previous value is returned, or null if there was no value associated
      * with the key previously.</p>
@@ -296,7 +296,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * value.
      * <p>
      * This is equivalent to:
-     * <pre><code>
+     * <pre>{@code
      * if (cache.containsKey(key)) {
      *   V oldValue = cache.get(key);
      *   cache.remove(key);
@@ -304,7 +304,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * } else {
      *   return null;
      * }
-     * </code></pre>
+     * }</pre>
      * except that the action is performed atomically.
      * <p>
      * If the cache is configured write-through the associated
@@ -328,7 +328,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      *                               runtime-type-checking, and the key or value
      *                               types are incompatible with those that have been
      *                               configured for the {@link Cache}
-     * @see CacheWriter#delete
+     * @see CacheWriter#delete(Object)
      */
     @Override
     public V getAndRemove(K key) {
@@ -343,7 +343,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * value currently mapped by the key.
      * <p>
      * This is equivalent to
-     * <pre><code>
+     * <pre>{@code
      * if (cache.containsKey(key)) {
      *   V oldValue = cache.get(key);
      *   cache.put(key, value);
@@ -351,7 +351,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * } else {
      *   return null;
      * }
-     * </code></pre>
+     * }</pre>
      * except that the action is performed atomically.
      * <p>
      * If the cache is configured write-through, and this method returns true,
@@ -369,7 +369,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * @param key   key with which the specified value is associated
      * @param value value to be associated with the specified key
      * @return the previous value associated with the specified key, or
-     * <tt>null</tt> if there was no mapping for the key.
+     * {@code null} if there was no mapping for the key.
      * @throws NullPointerException  if key is null or if value is null
      * @throws IllegalStateException if the cache is {@link #isClosed()}
      * @throws CacheException        if there is a problem during the replace
@@ -378,7 +378,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      *                               types are incompatible with those that have been
      *                               configured for the {@link Cache}
      * @see java.util.concurrent.ConcurrentMap#replace(Object, Object)
-     * @see CacheWriter#write
+     * @see CacheWriter#write(Entry)
      */
     @Override
     public V getAndReplace(K key, V value) {
@@ -489,7 +489,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
     public void put(K key, V value) {
         assertNotClosed();
         Entry<K, V> entry = null;
-        long startTime = System.currentTimeMillis();
+        long startTime = currentTimeMillis();
         try {
             if (!containsKey(key)) {
                 // Put the new Cache.Entry
@@ -500,7 +500,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
         } finally {
             writeEntryIfWriteThrough(entry);
             cacheStatistics.cachePuts();
-            cacheStatistics.cachePutsTime(System.currentTimeMillis() - startTime);
+            cacheStatistics.cachePutsTime(currentTimeMillis() - startTime);
         }
     }
 
@@ -556,7 +556,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
         assertNotClosed();
         requireKeyNotNull(key);
         boolean removed = false;
-        long startTime = System.currentTimeMillis();
+        long startTime = currentTimeMillis();
         try {
             ExpirableEntry<K, V> oldEntry = removeEntry(key);
             removed = oldEntry != null;
@@ -566,7 +566,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
         } finally {
             deleteIfWriteThrough(key);
             cacheStatistics.cacheRemovals();
-            cacheStatistics.cacheRemovesTime(System.currentTimeMillis() - startTime);
+            cacheStatistics.cacheRemovesTime(currentTimeMillis() - startTime);
         }
         return removed;
     }
@@ -577,7 +577,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * Current method calls the methods of {@link ExpiryPolicy}:
      * <ul>
      *     <li>No {@link ExpiryPolicy#getExpiryForCreation}</li>
-     *     <li>Yes {@link ExpiryPolicy#getExpiryForAccess} ((when the old value does not match the existing value)</li>
+     *     <li>Yes {@link ExpiryPolicy#getExpiryForAccess} (when the old value does not match the existing value)</li>
      *     <li>No {@link ExpiryPolicy#getExpiryForUpdate}</li>
      * </ul>
      */
@@ -848,7 +848,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      *
      * @param key the key of {@link Entry}
      * @return {@code true} if contains, or {@code false}
-     * @throws CacheException     it there is a problem checking the mapping
+     * @throws CacheException     if there is a problem checking the mapping
      * @throws ClassCastException if the implementation is configured to perform
      *                            runtime-type-checking, and the key or value
      *                            types are incompatible with those that have been
@@ -895,7 +895,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
     protected abstract ExpirableEntry<K, V> removeEntry(K key) throws CacheException, ClassCastException;
 
     /**
-     * Clear all {@link Entry enties} from cache.
+     * Clear all {@link Entry entries} from the cache.
      *
      * @throws CacheException if there is a problem doing the clear
      */
@@ -1039,7 +1039,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
             if (duration.isZero()) {
                 expired = true;
             } else {
-                long timestamp = duration.getAdjustedTime(System.currentTimeMillis());
+                long timestamp = duration.getAdjustedTime(currentTimeMillis());
                 // Update the timestamp
                 entry.setTimestamp(timestamp);
             }
