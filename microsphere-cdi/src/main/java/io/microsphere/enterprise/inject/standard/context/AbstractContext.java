@@ -103,11 +103,11 @@ public abstract class AbstractContext implements Context {
     /**
      * If the context object is inactive, the get() and destroy() methods must throw a ContextNotActiveException.
      *
-     * @param operation
+     * @param operation the name of the operation being invoked
      */
     protected void assertActive(String operation) {
         if (!active) {
-            throw new ContextNotActiveException(format("{} Context is inactive , the method '{}'() will not be invoked",
+            throw new ContextNotActiveException(format("{} Context is inactive, the method '{}'() will not be invoked",
                     getClass().getName(), operation));
         }
     }

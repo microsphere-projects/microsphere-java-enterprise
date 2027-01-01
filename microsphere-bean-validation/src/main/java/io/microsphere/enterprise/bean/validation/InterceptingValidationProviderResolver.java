@@ -28,7 +28,7 @@ import static java.util.stream.Collectors.toList;
 /**
  * {@link ValidationProviderResolver} Class wraps the external {@link ValidationProviderResolver},
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ValidationProviderResolver
  * @since 1.0.0
  */

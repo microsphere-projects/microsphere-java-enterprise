@@ -28,6 +28,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import static io.microsphere.util.AnnotationUtils.contains;
+import static java.util.Arrays.asList;
 
 /**
  * {@link CacheKeyInvocationContext} based on reflection
@@ -50,7 +51,7 @@ public class ReflectiveCacheKeyInvocationContext<A extends Annotation> extends R
     }
 
     private CacheInvocationParameter[] resolveKeyParameters(CacheInvocationParameter[] parameters) {
-        List<CacheInvocationParameter> keyParameters = new LinkedList<>(Arrays.asList(parameters));
+        List<CacheInvocationParameter> keyParameters = new LinkedList<>(asList(parameters));
         if (valueParameter != null) {
             keyParameters.remove(valueParameter);
         }

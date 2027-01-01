@@ -120,7 +120,7 @@ public class InterceptorInfo {
     }
 
     private IllegalStateException interceptionMethodDefinitionException(Method method, Class<? extends Annotation> annotationType) {
-        throw new IllegalStateException(format("There is only one @%s method[%s] is declared in the interceptor class[%s]",
+        throw new IllegalStateException(format("There is only one @%s method[%s] declared in the interceptor class[%s]",
                 annotationType.getName(), method.toString(), method.getDeclaringClass().getName()));
     }
 

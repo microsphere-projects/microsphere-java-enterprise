@@ -114,6 +114,6 @@ public class InjectionTargetBean<T> implements Bean<T> {
         injectionTarget.preDestroy(instance);
         // Dispose
         injectionTarget.dispose(instance);
-        // TODO : destroy other dependent objects
+        // TODO: destroy other dependent objects
     }
 }

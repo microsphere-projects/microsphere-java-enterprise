@@ -24,9 +24,6 @@ import io.microsphere.enterprise.inject.standard.event.DefaultEventContext;
 import io.microsphere.enterprise.inject.standard.event.ImmutableAsyncNotificationOptions;
 import io.microsphere.enterprise.inject.standard.event.ProcessInjectionPointEvent;
 import io.microsphere.enterprise.inject.standard.event.ProcessObserverMethodEvent;
-import io.microsphere.lang.function.Streams;
-import io.microsphere.reflect.TypeUtils;
-import io.microsphere.util.ClassUtils;
 import io.microsphere.util.PriorityComparator;
 
 import javax.enterprise.event.Event;
@@ -49,13 +46,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static io.microsphere.lang.function.Streams.filter;
+import static io.microsphere.reflect.TypeUtils.asClass;
 import static io.microsphere.reflect.TypeUtils.getAllTypes;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptySet;
+import static java.util.concurrent.CompletableFuture.supplyAsync;
 
 /**
  * The repository of {@link ObserverMethod}
@@ -133,10 +133,10 @@ public class ObserverMethodManager implements Event<Object> {
         Set<Type> subEventTypes = getAllTypes(eventType);
         subEventTypes.forEach(subEventType -> {
             Set<ObserverMethod> observerMethods = storage.getOrDefault(subEventType, emptySet());
-            Set<ObserverMethod> matchedObserverMethods = Streams.filter(observerMethods,
+            Set<ObserverMethod> matchedObserverMethods = filter(observerMethods,
                     observerMethod -> {
-                        Class<?> observedClass = TypeUtils.asClass(observerMethod.getObservedType());
-                        if (ClassUtils.isAssignableFrom(observedClass, eventType)) {
+                        Class<?> observedClass = asClass(observerMethod.getObservedType());
+                        if (isAssignableFrom(observedClass, eventType)) {
                             Set<Annotation> observedQualifiers = observerMethod.getObservedQualifiers();
                             return observedQualifiers.containsAll(qualifiersList);
                         }
@@ -159,7 +159,7 @@ public class ObserverMethodManager implements Event<Object> {
 
     @Override
     public <U> CompletionStage<U> fireAsync(U event, NotificationOptions options) {
-        return CompletableFuture.supplyAsync(() -> event, options.getExecutor())
+        return supplyAsync(() -> event, options.getExecutor())
                 .thenApplyAsync(e -> {
                     fire(e, true);
                     return e;

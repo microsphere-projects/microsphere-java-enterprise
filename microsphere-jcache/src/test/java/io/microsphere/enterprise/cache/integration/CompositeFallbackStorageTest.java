@@ -16,12 +16,12 @@
  */
 package io.microsphere.enterprise.cache.integration;
 
-import io.microsphere.enterprise.cache.ExpirableEntry;
 import org.junit.After;
 import org.junit.Test;
 
 import java.util.Map;
 
+import static io.microsphere.enterprise.cache.ExpirableEntry.of;
 import static java.util.Arrays.asList;
 import static org.junit.Assert.assertEquals;
 
@@ -37,7 +37,7 @@ public class CompositeFallbackStorageTest {
 
     @Test
     public void writeAllAndLoadAll() {
-        instance.writeAll(asList(ExpirableEntry.of("a", 1), ExpirableEntry.of("b", 2), ExpirableEntry.of("c", 3)));
+        instance.writeAll(asList(of("a", 1), of("b", 2), of("c", 3)));
 
         Map map = instance.loadAll(asList("a", "b", "c"));
         assertEquals(1, map.get("a"));

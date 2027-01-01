@@ -19,12 +19,13 @@ package io.microsphere.enterprise.inject.standard.producer;
 import io.microsphere.enterprise.inject.standard.annotation.ReflectiveAnnotatedType;
 import io.microsphere.enterprise.inject.standard.beans.AbstractBeanAttributes;
 import io.microsphere.enterprise.inject.util.Beans;
-import io.microsphere.enterprise.inject.util.Producers;
 
 import javax.enterprise.inject.Produces;
 import javax.enterprise.inject.spi.AnnotatedField;
 import javax.enterprise.inject.spi.BeanAttributes;
 import java.lang.reflect.Field;
+
+import static io.microsphere.enterprise.inject.util.Producers.validateProducerField;
 
 /**
  * {@link Produces Producer} {@link Field} {@link BeanAttributes} implementation
@@ -49,7 +50,7 @@ public class ProducerFieldBeanAttributes<T> extends AbstractBeanAttributes<Field
 
     @Override
     protected void validate(Field producerField) {
-        Producers.validateProducerField(producerField);
+        validateProducerField(producerField);
     }
 
     @Override

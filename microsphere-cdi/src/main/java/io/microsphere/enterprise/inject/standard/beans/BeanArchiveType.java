@@ -43,11 +43,11 @@ public enum BeanArchiveType {
      * An archive which doesn’t contain a beans.xml file can’t be discovered as an implicit bean archive unless:
      *
      * <ul>
-     *     <li>the application is launched with system property <code>"javax.enterprise.inject.scan.implicit"</code>
-     *     set to <code>true</code>
+     *     <li>the application is launched with system property {@code "javax.enterprise.inject.scan.implicit"}
+     *     set to {@code true}
      *     </li>
      *     <li>the container was initialized with a map containing an entry parameter with
-     *      <code>"javax.enterprise.inject.scan.implicit"</code> as key and Boolean.TRUE as value.</li>
+     *      {@code "javax.enterprise.inject.scan.implicit"} as key and Boolean.TRUE as value.</li>
      * </ul>
      */
     IMPLICIT,

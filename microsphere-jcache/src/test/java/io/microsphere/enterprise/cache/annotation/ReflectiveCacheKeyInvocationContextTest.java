@@ -18,13 +18,13 @@ package io.microsphere.enterprise.cache.annotation;
 
 import io.microsphere.enterprise.cache.DataRepository;
 import io.microsphere.enterprise.cache.InMemoryDataRepository;
-import io.microsphere.util.ArrayUtils;
 import org.junit.Test;
 
 import javax.cache.annotation.CacheInvocationParameter;
 import javax.cache.annotation.CachePut;
 import java.lang.reflect.Method;
 
+import static io.microsphere.util.ArrayUtils.of;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 
@@ -57,7 +57,7 @@ public class ReflectiveCacheKeyInvocationContextTest {
         assertEquals(String.class, p1.getRawType());
         assertEquals("A", p1.getValue());
         assertEquals(1, p1.getAnnotations().size());
-        assertArrayEquals(ArrayUtils.of(p1), context.getKeyParameters());
+        assertArrayEquals(of(p1), context.getKeyParameters());
 
         CacheInvocationParameter p2 = allParameters[1];
         assertEquals(1, p2.getParameterPosition());
@@ -94,7 +94,7 @@ public class ReflectiveCacheKeyInvocationContextTest {
         assertEquals("a", p2.getValue());
         assertEquals(1, p2.getAnnotations().size());
 
-        assertArrayEquals(ArrayUtils.of(p1, p2), context.getKeyParameters());
+        assertArrayEquals(of(p1, p2), context.getKeyParameters());
 
         CacheInvocationParameter p3 = allParameters[2];
         assertEquals(2, p3.getParameterPosition());

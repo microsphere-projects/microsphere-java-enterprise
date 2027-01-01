@@ -16,12 +16,11 @@
  */
 package io.microsphere.enterprise.cache;
 
-
-import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Objects;
 
 import static io.microsphere.reflect.TypeUtils.resolveTypeArguments;
+import static java.lang.reflect.Modifier.isAbstract;
 
 /**
  * The type pair of key and value.
@@ -75,7 +74,7 @@ class KeyValueTypePair {
         if (cacheClass.isInterface()) {
             throw new IllegalArgumentException("The implementation class of Cache must not be an interface!");
         }
-        if (Modifier.isAbstract(cacheClass.getModifiers())) {
+        if (isAbstract(cacheClass.getModifiers())) {
             throw new IllegalArgumentException("The implementation class of Cache must not be abstract!");
         }
     }

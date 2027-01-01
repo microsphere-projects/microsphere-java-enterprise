@@ -23,10 +23,11 @@ import javax.management.MBeanServer;
 import javax.management.MalformedObjectNameException;
 import javax.management.ObjectName;
 import java.io.UnsupportedEncodingException;
-import java.lang.management.ManagementFactory;
 import java.net.URI;
-import java.net.URLEncoder;
 import java.util.Hashtable;
+
+import static java.lang.management.ManagementFactory.getPlatformMBeanServer;
+import static java.net.URLEncoder.encode;
 
 /**
  * Cache JMX Utilities class
@@ -69,7 +70,7 @@ public abstract class ManagementUtils {
     private static String getUri(Cache<?, ?> cache) {
         URI uri = cache.getCacheManager().getURI();
         try {
-            return URLEncoder.encode(uri.toASCIIString(), "UTF-8");
+            return encode(uri.toASCIIString(), "UTF-8");
         } catch (UnsupportedEncodingException e) {
             throw new IllegalStateException(e);
         }
@@ -78,7 +79,7 @@ public abstract class ManagementUtils {
     public static void registerMBeansIfRequired(Cache<?, ?> cache, CacheStatistics cacheStatistics) {
         CompleteConfiguration configuration = cache.getConfiguration(CompleteConfiguration.class);
         if (configuration.isManagementEnabled()) {
-            MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
+            MBeanServer mBeanServer = getPlatformMBeanServer();
             registerCacheMXBeanIfRequired(cache, configuration, mBeanServer);
             registerCacheStatisticsMXBeanIfRequired(cache, configuration, mBeanServer, cacheStatistics);
         }

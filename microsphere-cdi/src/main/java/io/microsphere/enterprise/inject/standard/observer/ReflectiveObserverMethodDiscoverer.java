@@ -20,10 +20,10 @@ import javax.enterprise.inject.spi.BeanManager;
 import javax.enterprise.inject.spi.ObserverMethod;
 import java.lang.reflect.Method;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static io.microsphere.enterprise.inject.util.Events.validateObserverMethod;
 import static java.util.Collections.unmodifiableList;
+import static java.util.stream.Collectors.toList;
 import static java.util.stream.Stream.of;
 
 /**
@@ -45,7 +45,7 @@ public class ReflectiveObserverMethodDiscoverer implements ObserverMethodDiscove
         return unmodifiableList(of(beanType.getDeclaredMethods())
                 .filter(this::isObserverMethod)
                 .map(method -> createObserverMethod(bean, method))
-                .collect(Collectors.toList()));
+                .collect(toList()));
     }
 
     private ObserverMethod<?> createObserverMethod(Object beanInstance, Method method) {
@@ -59,7 +59,7 @@ public class ReflectiveObserverMethodDiscoverer implements ObserverMethodDiscove
      * Each observer method must have exactly one event parameter, of the same type as the event type it observes.
      *
      * @param method {@link Method}
-     * @return <code>true</code> if observer method, <code>false</code> otherwise
+     * @return {@code true} if observer method, {@code false} otherwise
      */
     private boolean isObserverMethod(Method method) {
         return validateObserverMethod(method);

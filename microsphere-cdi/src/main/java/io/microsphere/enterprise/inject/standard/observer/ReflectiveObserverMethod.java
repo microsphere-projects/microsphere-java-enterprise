@@ -201,7 +201,7 @@ public class ReflectiveObserverMethod<T> implements ObserverMethod<T> {
     }
 
     /**
-     * Get the bean instance from observer method
+     * Gets the bean instance from the observer method
      *
      * @return non-null
      */

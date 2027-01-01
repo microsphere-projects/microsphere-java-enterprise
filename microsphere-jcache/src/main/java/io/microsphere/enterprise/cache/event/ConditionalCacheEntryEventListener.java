@@ -78,7 +78,7 @@ public interface ConditionalCacheEntryEventListener<K, V> extends EventListener 
     }
 
     /**
-     * Get the supported {@link EventType event types}
+     * Gets the supported {@link EventType event types}
      *
      * @return non-null
      */

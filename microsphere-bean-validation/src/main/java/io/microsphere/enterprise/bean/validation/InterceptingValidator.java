@@ -29,7 +29,7 @@ import static java.util.Collections.emptySet;
 /**
  * Intercepting {@link Validator}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Validator
  * @see ValidationInterceptor
  * @since 1.0.0

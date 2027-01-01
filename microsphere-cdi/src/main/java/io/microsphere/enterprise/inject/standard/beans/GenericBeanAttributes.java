@@ -17,10 +17,10 @@
 package io.microsphere.enterprise.inject.standard.beans;
 
 import io.microsphere.enterprise.inject.util.Beans;
-
 import javax.enterprise.inject.spi.Annotated;
 import javax.enterprise.inject.spi.AnnotatedType;
 import javax.enterprise.inject.spi.BeanAttributes;
+
 
 /**
  * Generic {@link BeanAttributes} implementation

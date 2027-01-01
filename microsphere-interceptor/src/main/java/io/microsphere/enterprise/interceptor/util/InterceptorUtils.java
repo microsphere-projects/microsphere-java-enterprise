@@ -16,8 +16,6 @@
  */
 package io.microsphere.enterprise.interceptor.util;
 
-import io.microsphere.util.PriorityComparator;
-
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 import javax.interceptor.AroundConstruct;
@@ -37,6 +35,7 @@ import static io.microsphere.lang.function.ThrowableSupplier.execute;
 import static io.microsphere.reflect.ConstructorUtils.hasNonPrivateConstructorWithoutParameters;
 import static io.microsphere.util.AnnotationUtils.isAnnotationPresent;
 import static io.microsphere.util.AnnotationUtils.isMetaAnnotation;
+import static io.microsphere.util.PriorityComparator.INSTANCE;
 import static java.lang.String.format;
 import static java.lang.reflect.Modifier.isAbstract;
 import static java.lang.reflect.Modifier.isFinal;
@@ -75,7 +74,7 @@ public abstract class InterceptorUtils {
 
     public static <T> List<T> sortInterceptors(List<T> interceptors) {
         List<T> sortedInterceptors = new LinkedList<>(interceptors);
-        sortedInterceptors.sort(PriorityComparator.INSTANCE);
+        sortedInterceptors.sort(INSTANCE);
         return sortedInterceptors;
     }
 
@@ -115,13 +114,13 @@ public abstract class InterceptorUtils {
      * Object <METHOD>(InvocationContext)
      *
      * @param method the target {@link Method method}
-     * @return <code>true</code> if the given method that annotated {@link AroundInvoke} is any non-final,
+     * @return {@code true} if the given method that annotated {@link AroundInvoke} is any non-final,
      * non-static method with a single parameter of type {@link InvocationContext} and return type {@link Object},
-     * <code>false</code> otherwise
+     * {@code false} otherwise
      * @throws IllegalStateException If an around-invoke method must not be declared as abstract, final or static,
      *                               or if the count of method arguments is not only one or the argument type is not
      *                               {@link InvocationContext},
-     *                               or if the return type of method is not <code>Object</code> or its derived type.
+     *                               or if the return type of method is not {@code Object} or its derived type.
      */
     public static boolean isAroundInvokeMethod(Method method) {
         return isInterceptionMethod(method, AROUND_INVOKE_ANNOTATION_TYPE, Object.class);
@@ -136,13 +135,13 @@ public abstract class InterceptorUtils {
      * Object <METHOD>(InvocationContext)
      *
      * @param method the target {@link Method method}
-     * @return <code>true</code> if the given method that annotated {@link AroundTimeout} is any non-final,
+     * @return {@code true} if the given method that annotated {@link AroundTimeout} is any non-final,
      * non-static method with a single parameter of type {@link InvocationContext} and return type {@link Object},
-     * <code>false</code> otherwise
+     * {@code false} otherwise
      * @throws IllegalStateException If an around-timeout method must not be declared as abstract, final or static,
      *                               or if the count of method arguments is not only one or the argument type is not
      *                               {@link InvocationContext},
-     *                               or if the return type of method is not <code>Object</code> or its derived type.
+     *                               or if the return type of method is not {@code Object} or its derived type.
      */
     public static boolean isAroundTimeoutMethod(Method method) {
         return isInterceptionMethod(method, AROUND_TIMEOUT_ANNOTATION_TYPE, Object.class);
@@ -150,13 +149,13 @@ public abstract class InterceptorUtils {
 
     /**
      * @param method the target {@link Method method}
-     * @return <code>true</code> if the given method that annotated {@link AroundConstruct} is any non-final,
+     * @return {@code true} if the given method that annotated {@link AroundConstruct} is any non-final,
      * non-static method with a single parameter of type {@link InvocationContext} and return type {@link Object},
-     * <code>false</code> otherwise
+     * {@code false} otherwise
      * @throws IllegalStateException If an around-construct method must not be declared as abstract, final or static,
      *                               or if the count of method arguments is not only one or the argument type is not
      *                               {@link InvocationContext},
-     *                               or if the return type of method is not <code>void</code>
+     *                               or if the return type of method is not {@code void}
      */
     public static boolean isAroundConstructMethod(Method method) {
         return isInterceptionMethod(method, AROUND_CONSTRUCT_ANNOTATION_TYPE, void.class);
@@ -164,13 +163,13 @@ public abstract class InterceptorUtils {
 
     /**
      * @param method the target {@link Method method}
-     * @return <code>true</code> if the given method that annotated {@link PostConstruct} is any non-final,
+     * @return {@code true} if the given method that annotated {@link PostConstruct} is any non-final,
      * non-static method with a single parameter of type {@link InvocationContext} and return type {@link Object},
-     * <code>false</code> otherwise
+     * {@code false} otherwise
      * @throws IllegalStateException If a post-construct method must not be declared as abstract, final or static,
      *                               or if the count of method arguments is not only one or the argument type is not
      *                               {@link InvocationContext}
-     *                               or if the return type of method is not <code>void</code>
+     *                               or if the return type of method is not {@code void}
      */
     public static boolean isPostConstructMethod(Method method) {
         return isInterceptionMethod(method, POST_CONSTRUCT_ANNOTATION_TYPE, void.class);
@@ -178,13 +177,13 @@ public abstract class InterceptorUtils {
 
     /**
      * @param method the target {@link Method method}
-     * @return <code>true</code> if the given method that annotated {@link PreDestroy} is any non-final,
+     * @return {@code true} if the given method that annotated {@link PreDestroy} is any non-final,
      * non-static method with a single parameter of type {@link InvocationContext} and return type {@link Object},
-     * <code>false</code> otherwise
+     * {@code false} otherwise
      * @throws IllegalStateException If a pre-destroy method must not be declared as abstract, final or static,
      *                               or if the count of method arguments is not only one or the argument type is not
      *                               {@link InvocationContext},
-     *                               or if the return type of method is not <code>void</code>
+     *                               or if the return type of method is not {@code void}
      */
     public static boolean isPreDestroyMethod(Method method) {
         return isInterceptionMethod(method, PRE_DESTROY_ANNOTATION_TYPE, void.class);
@@ -210,7 +209,7 @@ public abstract class InterceptorUtils {
             throws IllegalStateException {
         int modifiers = method.getModifiers();
         if (isAbstract(modifiers) || isFinal(modifiers) || isStatic(modifiers)) {
-            throw new IllegalStateException(format("@s Method[%s] must not be abstract or final or static!",
+            throw new IllegalStateException(format("@%s Method[%s] must not be abstract, final or static!",
                     annotationType.getName(), method.toString()));
         }
     }
@@ -218,7 +217,7 @@ public abstract class InterceptorUtils {
     private static void validateMethodReturnType(Method method, Class<? extends Annotation> annotationType, Class<?> validReturnType) {
         if (!validReturnType.isAssignableFrom(method.getReturnType())) {
             throw new IllegalStateException(
-                    format("The return type of @s Method[%s] must be %s or its derived type , actual type %s!",
+                    format("The return type of @%s Method[%s] must be %s or its derived type, actual type %s!",
                             annotationType.getName(), method.toString(), validReturnType.getName(),
                             method.getReturnType().getName()));
         }
@@ -233,12 +232,12 @@ public abstract class InterceptorUtils {
     static void validateMethodArguments(Method method, Class<? extends Annotation> annotationType) throws IllegalStateException {
         Class[] parameterTypes = method.getParameterTypes();
         if (parameterTypes.length != 1) {
-            throw new IllegalStateException(format("@s Method[%s] must have only one argument!",
+            throw new IllegalStateException(format("@%s Method[%s] must have only one argument!",
                     annotationType.getName(), method.toString()));
         }
 
         if (!InvocationContext.class.equals(parameterTypes[0])) {
-            throw new IllegalStateException(format("There is only one argument must be an %s instance is declared in the @%s method[%s]!",
+            throw new IllegalStateException(format("There is only one argument that must be an %s instance declared in the @%s method[%s]!",
                     annotationType.getName(), InvocationContext.class.getName(), method.toString()));
         }
     }
@@ -247,7 +246,7 @@ public abstract class InterceptorUtils {
      * An interceptor class must not be abstract and must have a public no-arg constructor.
      *
      * @param interceptorClass the class of interceptor
-     * @throws NullPointerException  If <code>interceptorClass</code> is <code>null</code>
+     * @throws NullPointerException  If {@code interceptorClass} is {@code null}
      * @throws IllegalStateException If an interceptor class does not annotate @Interceptor or
      *                               is abstract or have not a public no-arg constructor
      */
@@ -264,12 +263,12 @@ public abstract class InterceptorUtils {
     }
 
     private static void validateInterceptorClassModifiers(Class<?> interceptorClass) {
-        int modifies = interceptorClass.getModifiers();
-        if (isAbstract(modifies)) {
+        int modifiers = interceptorClass.getModifiers();
+        if (isAbstract(modifiers)) {
             throw newIllegalStateException("The Interceptor class[%s] must not be declared abstract!",
                     interceptorClass.getName());
         }
-        if (isFinal(modifies)) {
+        if (isFinal(modifiers)) {
             throw newIllegalStateException("The Interceptor class[%s] must not be declared final!",
                     interceptorClass.getName());
         }

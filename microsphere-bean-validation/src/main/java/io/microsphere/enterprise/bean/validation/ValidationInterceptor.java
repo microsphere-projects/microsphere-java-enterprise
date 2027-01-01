@@ -27,7 +27,7 @@ import java.util.Set;
 /**
  * The Interceptor class for the bean {@link Validator} and {@link ExecutableValidator}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see InterceptingValidator
  * @see Validator
  * @see ExecutableValidator

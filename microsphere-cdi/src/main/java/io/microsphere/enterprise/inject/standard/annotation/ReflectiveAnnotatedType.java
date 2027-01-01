@@ -16,10 +16,6 @@
  */
 package io.microsphere.enterprise.inject.standard.annotation;
 
-
-import io.microsphere.lang.function.ThrowableSupplier;
-import io.microsphere.reflect.FieldUtils;
-
 import javax.enterprise.inject.spi.AnnotatedConstructor;
 import javax.enterprise.inject.spi.AnnotatedField;
 import javax.enterprise.inject.spi.AnnotatedMethod;
@@ -33,6 +29,8 @@ import java.util.Objects;
 import java.util.Set;
 
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
+import static io.microsphere.lang.function.ThrowableSupplier.execute;
+import static io.microsphere.reflect.FieldUtils.getAllDeclaredFields;
 import static io.microsphere.reflect.MethodUtils.getAllDeclaredMethods;
 import static io.microsphere.util.ArrayUtils.of;
 import static io.microsphere.util.ClassUtils.isGeneralClass;
@@ -71,7 +69,7 @@ public class ReflectiveAnnotatedType<X> extends ReflectiveAnnotated<Class> imple
         Constructor[] constructors = javaClass.getDeclaredConstructors();
         int size = constructors.length;
         if (size < 1) {
-            constructors = of(ThrowableSupplier.execute(() -> javaClass.getDeclaredConstructor()));
+            constructors = of(execute(() -> javaClass.getDeclaredConstructor()));
         }
 
         Set<AnnotatedConstructor<X>> annotatedConstructors = newLinkedHashSet(constructors.length);
@@ -127,7 +125,7 @@ public class ReflectiveAnnotatedType<X> extends ReflectiveAnnotated<Class> imple
         }
 
         Class<?> javaClass = getJavaClass();
-        Set<Field> fields = FieldUtils.getAllDeclaredFields(javaClass,
+        Set<Field> fields = getAllDeclaredFields(javaClass,
                 field -> isGeneralClass(field.getDeclaringClass())
         );
         int size = fields.size();

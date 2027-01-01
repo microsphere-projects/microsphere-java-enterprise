@@ -123,7 +123,7 @@ public class ChainableInvocationContext implements InvocationContext {
             interceptorInfo = new InterceptorInfo(interceptor.getClass());
         }
 
-        final Collection<Method> interceptionMethods;  // nerver null
+        final Collection<Method> interceptionMethods;  // never null
 
         if (getTimer() != null) { // If the "Timer" is present
             interceptionMethods = interceptorInfo.getAroundTimeoutMethods();

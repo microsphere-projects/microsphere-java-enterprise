@@ -102,6 +102,6 @@ public class ProducerBean<T, X> implements Bean<T> {
     @Override
     public void destroy(T instance, CreationalContext<T> creationalContext) {
         producer.dispose(instance);
-        // TODO : destroy other dependent objects
+        // TODO: destroy other dependent objects
     }
 }

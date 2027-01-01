@@ -17,8 +17,6 @@
 package io.microsphere.enterprise.interceptor;
 
 import io.microsphere.enterprise.interceptor.util.InterceptorUtils;
-import io.microsphere.util.ClassLoaderUtils;
-import io.microsphere.util.ServiceLoaderUtils;
 
 import javax.annotation.Priority;
 import javax.interceptor.InterceptorBinding;
@@ -29,11 +27,13 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Set;
 
+import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static io.microsphere.util.ServiceLoaderUtils.loadFirstService;
+import static io.microsphere.util.ServiceLoaderUtils.loadServices;
 import static java.util.Arrays.asList;
 
 /**
- * The Mananger of {@link Interceptor}
+ * The Manager of {@link Interceptor}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
@@ -42,7 +42,7 @@ public interface InterceptorManager {
 
     /**
      * @param interceptorClass The class of {@link javax.interceptor.Interceptor @Interceptor}
-     * @throws NullPointerException  If <code>interceptorClass</code> is <code>null</code>
+     * @throws NullPointerException  If {@code interceptorClass} is {@code null}
      * @throws IllegalStateException If an interceptor class does not annotate @Interceptor or
      *                               is abstract or have not a public no-arg constructor
      */
@@ -51,7 +51,7 @@ public interface InterceptorManager {
     /**
      * @param interceptorClass        The class of {@link javax.interceptor.Interceptor @Interceptor}
      * @param otherInterceptorClasses the other classes of {@link javax.interceptor.Interceptor @Interceptor}
-     * @throws NullPointerException  If <code>interceptorClass</code> is <code>null</code>
+     * @throws NullPointerException  If {@code interceptorClass} is {@code null}
      * @throws IllegalStateException If an interceptor class does not annotate @Interceptor or
      *                               is abstract or have not a public no-arg constructor
      */
@@ -85,7 +85,7 @@ public interface InterceptorManager {
     }
 
     default void registerDiscoveredInterceptors() {
-        registerInterceptors(ServiceLoaderUtils.loadServices(Interceptor.class));
+        registerInterceptors(loadServices(Interceptor.class));
     }
 
     /**
@@ -99,10 +99,10 @@ public interface InterceptorManager {
     }
 
     /**
-     * Get the instance of {@link InterceptorInfo} from the given interceptor class
+     * Gets the instance of {@link InterceptorInfo} from the given interceptor class
      *
      * @param interceptorClass the given interceptor class
-     * @return non-null if <code>interceptorClass</code> is a valid interceptor class
+     * @return non-null if {@code interceptorClass} is a valid interceptor class
      * @throws IllegalStateException See exception details on {@link InterceptorUtils#isInterceptorClass(Class)}
      */
     InterceptorInfo getInterceptorInfo(Class<?> interceptorClass) throws IllegalStateException;
@@ -186,14 +186,14 @@ public interface InterceptorManager {
     void registerInterceptorBinding(Class<? extends Annotation> interceptorBindingType, Annotation... interceptorBindingDef);
 
     /**
-     * Get all registered {@link Class classes} of {@link javax.interceptor.Interceptor @Interceptor}
+     * Gets all registered {@link Class classes} of {@link javax.interceptor.Interceptor @Interceptor}
      *
      * @return non-null read-only {@link Set} of {@link Class classes}
      */
     Set<Class<?>> getInterceptorClasses();
 
     /**
-     * Get all {@link Class classes} of {@link InterceptorBinding Interceptor bindings}
+     * Gets all {@link Class classes} of {@link InterceptorBinding Interceptor bindings}
      *
      * @return non-null read-only {@link Set} of {@link Class classes}
      */
@@ -210,7 +210,7 @@ public interface InterceptorManager {
      * An interceptor class must not be abstract and must have a public no-arg constructor.
      *
      * @param interceptorClass the class of interceptor
-     * @throws NullPointerException  If <code>interceptorClass</code> is <code>null</code>
+     * @throws NullPointerException  If {@code interceptorClass} is {@code null}
      * @throws IllegalStateException If an interceptor class does not annotate @Interceptor or
      *                               is abstract or have not a public no-arg constructor
      */
@@ -231,6 +231,6 @@ public interface InterceptorManager {
     }
 
     static InterceptorManager getInstance() {
-        return getInstance(ClassLoaderUtils.getDefaultClassLoader());
+        return getInstance(getDefaultClassLoader());
     }
 }

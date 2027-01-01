@@ -88,8 +88,8 @@ public class AfterTypeDiscoveryEvent extends ApplicationEvent implements AfterTy
     public String toString() {
         return "AfterTypeDiscoveryEvent{" +
                 "alternatives=" + getAlternatives() +
-                " , interceptors=" + getInterceptors() +
-                " , decorators=" + getDecorators() +
+                ", interceptors=" + getInterceptors() +
+                ", decorators=" + getDecorators() +
                 '}';
     }
 }

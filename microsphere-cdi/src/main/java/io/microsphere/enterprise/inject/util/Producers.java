@@ -85,7 +85,7 @@ public abstract class Producers {
      * A producer method may be either static or non-static.
      *
      * @param method {@link Method}
-     * @return <code>true</code> if {@link Method} is producer
+     * @return {@code true} if {@link Method} is producer
      */
     private static boolean isProduceMethod(Method method) {
         return !isAbstract(method) && method.isAnnotationPresent(Produces.class);
@@ -225,7 +225,7 @@ public abstract class Producers {
                 superProducerMethod = superClass.getMethod(methodName, parameterTypes);
                 validateProducerMethodProduces(superProducerMethod);
             } catch (NoSuchMethodException e) {
-                String errorMessage = format("The override Producer Method[name : {} , param-types : {}] is not found " +
+                String errorMessage = format("The override Producer Method[name: {}, param-types: {}] is not found " +
                         "in the super class[{}]", methodName, asList(parameterTypes), superClass.getName());
                 throw new DefinitionException(errorMessage, e);
             }
@@ -302,7 +302,7 @@ public abstract class Producers {
 
     private static void validateForbiddenAnnotation(Class<?> declaringType, Class<? extends Annotation> annotationType) throws DefinitionException {
         if (declaringType.isAnnotationPresent(annotationType)) {
-            String errorMessage = format("The Producer Methods' declaring type[type : {}] must not annotate @{}",
+            String errorMessage = format("The Producer Methods' declaring type[type: {}] must not annotate @{}",
                     declaringType.getName(),
                     annotationType.getName()
             );
@@ -314,7 +314,7 @@ public abstract class Producers {
                                                     int index,
                                                     Class<? extends Annotation> annotationType) throws DefinitionException {
         if (parameter.isAnnotationPresent(annotationType)) {
-            String errorMessage = format("The Producer Methods' parameter[type : {} , name : % , index : %d] must not annotate @{}",
+            String errorMessage = format("The Producer Methods' parameter[type: {}, name: {}, index: {}] must not annotate @{}",
                     parameter.getParameterizedType(),
                     parameter.getName(),
                     index,

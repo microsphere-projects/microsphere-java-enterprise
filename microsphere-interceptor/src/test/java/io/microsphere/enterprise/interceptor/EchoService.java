@@ -28,7 +28,7 @@ public class EchoService {
 
     @Logging
     public String echo(String message) {
-        return "[ECHO] : " + message;
+        return "[ECHO]: " + message;
     }
 
     @PostConstruct

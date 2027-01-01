@@ -18,7 +18,8 @@ package io.microsphere.enterprise.interceptor;
 
 import io.microsphere.enterprise.interceptor.cglib.CglibComponentEnhancer;
 import io.microsphere.enterprise.interceptor.jdk.DynamicProxyComponentEnhancer;
-import io.microsphere.util.ClassLoaderUtils;
+
+import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 
 /**
  * Default {@link ComponentEnhancer}
@@ -37,7 +38,7 @@ public class DefaultComponentEnhancer implements ComponentEnhancer {
     public DefaultComponentEnhancer() {
         this.jdkProxyInterceptorEnhancer = new DynamicProxyComponentEnhancer();
         this.cglibInterceptorEnhancer = new CglibComponentEnhancer();
-        this.interceptorManager = InterceptorManager.getInstance(ClassLoaderUtils.getDefaultClassLoader());
+        this.interceptorManager = InterceptorManager.getInstance(getDefaultClassLoader());
         this.interceptorManager.registerDiscoveredInterceptors();
     }
 

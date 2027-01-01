@@ -20,12 +20,12 @@ import javax.enterprise.inject.Stereotype;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static io.microsphere.collection.SetUtils.asSet;
 import static io.microsphere.util.AnnotationUtils.getAllDeclaredAnnotations;
 import static io.microsphere.util.AnnotationUtils.isMetaAnnotation;
 import static java.util.Collections.unmodifiableSet;
+import static java.util.stream.Collectors.toSet;
 
 /**
  * The utilities class for {@link Stereotype}
@@ -51,6 +51,6 @@ public abstract class Stereotypes {
         Set<Annotation> stereotypes = getAllStereotypes(annotatedElement);
         return unmodifiableSet(stereotypes.stream()
                 .map(Annotation::annotationType)
-                .collect(Collectors.toSet()));
+                .collect(toSet()));
     }
 }

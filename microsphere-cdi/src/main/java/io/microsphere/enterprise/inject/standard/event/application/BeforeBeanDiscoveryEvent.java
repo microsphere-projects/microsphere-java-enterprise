@@ -18,7 +18,7 @@ package io.microsphere.enterprise.inject.standard.event.application;
 
 import io.microsphere.enterprise.inject.standard.beans.manager.BeanArchiveManager;
 import io.microsphere.enterprise.inject.standard.beans.manager.StandardBeanManager;
-import io.microsphere.enterprise.inject.standard.context.mananger.ContextManager;
+import io.microsphere.enterprise.inject.standard.context.manager.ContextManager;
 
 import javax.enterprise.inject.spi.AnnotatedType;
 import javax.enterprise.inject.spi.BeforeBeanDiscovery;

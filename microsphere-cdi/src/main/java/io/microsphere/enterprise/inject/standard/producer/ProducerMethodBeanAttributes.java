@@ -19,12 +19,13 @@ package io.microsphere.enterprise.inject.standard.producer;
 import io.microsphere.enterprise.inject.standard.annotation.ReflectiveAnnotatedType;
 import io.microsphere.enterprise.inject.standard.beans.AbstractBeanAttributes;
 import io.microsphere.enterprise.inject.util.Beans;
-import io.microsphere.enterprise.inject.util.Producers;
 
 import javax.enterprise.inject.Produces;
 import javax.enterprise.inject.spi.AnnotatedMethod;
 import javax.enterprise.inject.spi.BeanAttributes;
 import java.lang.reflect.Method;
+
+import static io.microsphere.enterprise.inject.util.Producers.validateProducerMethod;
 
 /**
  * {@link Produces Producer} {@link Method} {@link BeanAttributes} implementation
@@ -49,7 +50,7 @@ public class ProducerMethodBeanAttributes<T> extends AbstractBeanAttributes<Meth
 
     @Override
     protected void validate(Method producerMethod) {
-        Producers.validateProducerMethod(producerMethod);
+        validateProducerMethod(producerMethod);
     }
 
     @Override

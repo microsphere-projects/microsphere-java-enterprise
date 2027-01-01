@@ -142,7 +142,7 @@ public enum ServletVersion {
     }
 
     /**
-     * Get the {@link Version Servlet version} of Current {@link ServletContext} in runtime
+     * Gets the {@link Version Servlet version} of the current {@link ServletContext} at runtime
      *
      * @param servletContext {@link ServletContext}
      * @return non-null
@@ -154,7 +154,7 @@ public enum ServletVersion {
     }
 
     /**
-     * Get the {@link ServletVersion Servlet version} of Current {@link ServletContext} in runtime
+     * Gets the {@link ServletVersion Servlet version} of the current {@link ServletContext} at runtime
      *
      * @param servletContext {@link ServletContext}
      * @return non-null

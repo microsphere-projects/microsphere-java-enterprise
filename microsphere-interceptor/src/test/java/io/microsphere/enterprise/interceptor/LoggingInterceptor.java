@@ -39,7 +39,7 @@ public class LoggingInterceptor extends AnnotatedInterceptor<Logging> {
     @Override
     protected void beforePostConstruct(Object target, Method method) throws Throwable {
         Logger logger = Logger.getLogger(getClass().getName());
-        logger.info("target : " + target.getClass().getName());
-        logger.info("method : " + method.getName());
+        logger.info("target: " + target.getClass().getName());
+        logger.info("method: " + method.getName());
     }
 }

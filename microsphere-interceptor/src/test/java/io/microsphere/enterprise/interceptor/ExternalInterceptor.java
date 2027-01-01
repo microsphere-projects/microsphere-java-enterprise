@@ -41,7 +41,7 @@ public class ExternalInterceptor {
     public Object intercept(InvocationContext context) throws Throwable {
         String methodName = context.getMethod().getName();
         methodNames.add(methodName);
-        logger.info("Interception Method : " + methodName);
+        logger.info("Interception Method: " + methodName);
         return context.proceed();
     }
 
@@ -49,7 +49,7 @@ public class ExternalInterceptor {
     public void postConstruct(InvocationContext context) throws Exception {
         String methodName = context.getMethod().getName();
         methodNames.add(methodName);
-        logger.info("Post Construct : " + context.getMethod().getName());
+        logger.info("Post Construct: " + context.getMethod().getName());
         context.proceed();
     }
 

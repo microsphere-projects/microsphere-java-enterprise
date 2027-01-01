@@ -27,12 +27,9 @@ import io.microsphere.enterprise.inject.util.Decorators;
 import io.microsphere.enterprise.inject.util.Qualifiers;
 import io.microsphere.enterprise.inject.util.Stereotypes;
 import io.microsphere.enterprise.interceptor.InterceptorManager;
-import io.microsphere.enterprise.interceptor.util.InterceptorUtils;
 import io.microsphere.io.scanner.SimpleClassScanner;
 import io.microsphere.util.ClassLoaderUtils;
-import io.microsphere.util.ClassPathUtils;
 import io.microsphere.util.ClassUtils;
-import io.microsphere.util.PriorityComparator;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.context.ConversationScoped;
@@ -49,7 +46,6 @@ import java.io.IOException;
 import java.lang.annotation.Annotation;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Enumeration;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -73,13 +69,17 @@ import static io.microsphere.enterprise.inject.standard.beans.BeanTypeSource.DIS
 import static io.microsphere.enterprise.inject.standard.beans.BeanTypeSource.ENABLED;
 import static io.microsphere.enterprise.inject.standard.beans.BeanTypeSource.SYNTHETIC;
 import static io.microsphere.enterprise.inject.standard.beans.xml.BeansReader.BEANS_XML_RESOURCE_NAME;
+import static io.microsphere.enterprise.interceptor.util.InterceptorUtils.isAnnotatedInterceptorBinding;
 import static io.microsphere.text.FormatUtils.format;
+import static io.microsphere.util.ClassPathUtils.getClassPaths;
+import static io.microsphere.util.PriorityComparator.INSTANCE;
 import static io.microsphere.util.ServiceLoaderUtils.loadFirstService;
 import static io.microsphere.util.StringUtils.endsWith;
 import static io.microsphere.util.StringUtils.isBlank;
 import static java.lang.System.getProperty;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
+import static java.util.Collections.sort;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableSet;
 import static java.util.Objects.requireNonNull;
@@ -249,7 +249,7 @@ public class BeanArchiveManager {
         if (!beanTypes.contains(beanType)) {
             beanTypes.add(beanType);
             if (sorted) {
-                Collections.sort(beanTypes, PriorityComparator.INSTANCE);
+                sort(beanTypes, INSTANCE);
             }
         }
     }
@@ -372,7 +372,7 @@ public class BeanArchiveManager {
     }
 
     public boolean isInterceptorBinding(Class<? extends Annotation> annotationType) {
-        return InterceptorUtils.isAnnotatedInterceptorBinding(annotationType) ||
+        return isAnnotatedInterceptorBinding(annotationType) ||
                 // Extensions
                 syntheticInterceptorBindings.containsKey(annotationType);
     }
@@ -436,17 +436,17 @@ public class BeanArchiveManager {
      * An archive which doesn’t contain a beans.xml file can’t be discovered as an implicit bean archive unless:
      *
      * <ul>
-     *     <li>the application is launched with system property <code>"javax.enterprise.inject.scan.implicit"</code>
-     *     set to <code>true</code>
+     *     <li>the application is launched with system property {@code "javax.enterprise.inject.scan.implicit"}
+     *     set to {@code true}
      *     </li>
      *     <li>the container was initialized with a map containing an entry parameter with
-     *      <code>"javax.enterprise.inject.scan.implicit"</code> as key and Boolean.TRUE as value.</li>
+     *      {@code "javax.enterprise.inject.scan.implicit"} as key and Boolean.TRUE as value.</li>
      * </ul>
      */
     private void discoverTypesInImplicitBeanArchives() {
         if (isScanImplicitEnabled()) {
             ClassLoader classLoader = getClassLoader();
-            Set<String> classPaths = ClassPathUtils.getClassPaths();
+            Set<String> classPaths = getClassPaths();
             classPaths.stream().map(File::new).forEach(archiveFile -> {
                 Set<Class<?>> discoveredTypes = scan(classLoader, archiveFile);
                 discoverDefiningAnnotationBeanTypes(discoveredTypes);
@@ -629,7 +629,7 @@ public class BeanArchiveManager {
      *
      * @param discoveredTypes the {@link Class types} has been discovered
      * @param beans           {@link Beans} instance parsed from {@link BeansReader#BEANS_XML_RESOURCE_NAME "META-INF/beans.xml"}
-     * @return <code>true</code> if &lt;trim/&gt; element presents , <code>false</code> otherwise
+     * @return {@code true} if the &lt;trim/&gt; element is present, {@code false} otherwise
      */
     private boolean trimBeanArchive(Set<Class<?>> discoveredTypes, Beans beans) {
         boolean shouldTrim = beans.getTrim() != null;
@@ -747,7 +747,7 @@ public class BeanArchiveManager {
             ClassLoader classLoader = getClassLoader();
             return ClassLoaderUtils.loadClass(className, classLoader);
         } catch (RuntimeException e) {
-            String message = format("The class[name : {}] can't be found!", className);
+            String message = format("The class[name: {}] can't be found!", className);
             throw new DeploymentException(message, e);
         }
     }
@@ -789,7 +789,7 @@ public class BeanArchiveManager {
     /**
      * All bean archives will be ignored except the implicit bean archive.
      *
-     * @return <code>true</code> if discovery enabled, <code>false</code> otherwise
+     * @return {@code true} if discovery enabled, {@code false} otherwise
      */
     public boolean isDiscoveryEnabled() {
         return discoveryEnabled;

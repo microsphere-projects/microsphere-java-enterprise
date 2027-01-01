@@ -16,9 +16,9 @@
  */
 package io.microsphere.enterprise.interceptor;
 
-import io.microsphere.collection.SetUtils;
 import org.junit.Test;
 
+import static io.microsphere.collection.SetUtils.of;
 import static org.junit.Assert.assertEquals;
 
 
@@ -39,6 +39,6 @@ public class DefaultComponentEnhancerTest {
         echoService = interceptorEnhancer.enhance(echoService, interceptor);
         echoService.init();
         echoService.echo("Hello,World");
-        assertEquals(SetUtils.of("init", "echo"), interceptor.getMethodNames());
+        assertEquals(of("init", "echo"), interceptor.getMethodNames());
     }
 }

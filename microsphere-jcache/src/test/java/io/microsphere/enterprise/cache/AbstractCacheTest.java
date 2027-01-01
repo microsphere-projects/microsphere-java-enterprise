@@ -37,12 +37,12 @@ import javax.cache.processor.EntryProcessorResult;
 import javax.cache.spi.CachingProvider;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static java.util.Collections.singleton;
 import static java.util.Collections.singletonMap;
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static javax.cache.expiry.CreatedExpiryPolicy.factoryOf;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
@@ -442,7 +442,7 @@ public class AbstractCacheTest {
 
         // test CreatedExpiryPolicy with Duration 1 second
         config = new MutableConfiguration<>(this.config)
-                .setExpiryPolicyFactory(factoryOf(new Duration(TimeUnit.SECONDS, 1L)));
+                .setExpiryPolicyFactory(factoryOf(new Duration(SECONDS, 1L)));
         cacheManager.destroyCache(cacheName);
         cache = cacheManager.createCache(cacheName, config);
 
@@ -451,7 +451,7 @@ public class AbstractCacheTest {
         assertEquals(value, cache.get(key));
         assertCacheEntryEvent(EventType.CREATED, key, value, null);
 
-        Thread.sleep(TimeUnit.SECONDS.toMillis(2));
+        Thread.sleep(SECONDS.toMillis(2));
 
         assertTrue(cache.containsKey(key));
         assertNull(cache.get(key));

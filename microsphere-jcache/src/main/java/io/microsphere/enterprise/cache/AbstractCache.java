@@ -20,9 +20,7 @@ import io.microsphere.enterprise.cache.event.CacheEntryEventPublisher;
 import io.microsphere.enterprise.cache.integration.CompositeFallbackStorage;
 import io.microsphere.enterprise.cache.integration.FallbackStorage;
 import io.microsphere.enterprise.cache.management.CacheStatistics;
-import io.microsphere.enterprise.cache.management.DummyCacheStatistics;
 import io.microsphere.enterprise.cache.management.SimpleCacheStatistics;
-import io.microsphere.enterprise.cache.processor.MutableEntryAdapter;
 
 import javax.cache.Cache;
 import javax.cache.CacheException;
@@ -51,9 +49,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
-import java.util.concurrent.ForkJoinPool;
 import java.util.function.Supplier;
 import java.util.logging.Logger;
 
@@ -65,7 +61,11 @@ import static io.microsphere.enterprise.cache.event.GenericCacheEntryEvent.creat
 import static io.microsphere.enterprise.cache.event.GenericCacheEntryEvent.expiredEvent;
 import static io.microsphere.enterprise.cache.event.GenericCacheEntryEvent.removedEvent;
 import static io.microsphere.enterprise.cache.event.GenericCacheEntryEvent.updatedEvent;
+import static io.microsphere.enterprise.cache.management.DummyCacheStatistics.INSTANCE;
 import static io.microsphere.enterprise.cache.management.ManagementUtils.registerMBeansIfRequired;
+import static io.microsphere.enterprise.cache.processor.MutableEntryAdapter.of;
+import static java.util.concurrent.CompletableFuture.runAsync;
+import static java.util.concurrent.ForkJoinPool.commonPool;
 
 /**
  * The abstract non-thread-safe implementation of {@link Cache}
@@ -109,7 +109,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
         this.cacheWriter = resolveCacheWriter(getConfiguration(), getClassLoader());
         this.entryEventPublisher = new CacheEntryEventPublisher();
         this.cacheStatistics = resolveCacheStatistic();
-        this.executor = ForkJoinPool.commonPool();
+        this.executor = commonPool();
         registerCacheEntryListenersFromConfiguration();
         registerMBeansIfRequired(this, cacheStatistics);
     }
@@ -449,7 +449,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
 
         // Asynchronously loads the specified entries into the cache using the configured
         // CacheLoader for the given keys.
-        CompletableFuture.runAsync(() -> {
+        runAsync(() -> {
             // Implementations may choose to load multiple keys from the provided Set in parallel.
             // Iteration however must not occur in parallel, thus allow for non-thread-safe Sets to be used.
             for (K key : keys) {
@@ -641,7 +641,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      */
     @Override
     public <T> T invoke(K key, EntryProcessor<K, V, T> entryProcessor, Object... arguments) throws EntryProcessorException {
-        MutableEntry<K, V> mutableEntry = MutableEntryAdapter.of(key, this);
+        MutableEntry<K, V> mutableEntry = of(key, this);
         return entryProcessor.process(mutableEntry, arguments);
     }
 
@@ -802,7 +802,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
     private CacheStatistics resolveCacheStatistic() {
         // TODO Add Distributed CacheStatistics
         return isStatisticsEnabled() ?
-                new SimpleCacheStatistics() : DummyCacheStatistics.INSTANCE;
+                new SimpleCacheStatistics() : INSTANCE;
     }
 
     // Operations of Cache.Entry and ExpirableEntry
@@ -847,7 +847,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      * Contains the {@link Entry} by the specified key or not.
      *
      * @param key the key of {@link Entry}
-     * @return <code>true</code> if contains, or <code>false</code>
+     * @return {@code true} if contains, or {@code false}
      * @throws CacheException     it there is a problem checking the mapping
      * @throws ClassCastException if the implementation is configured to perform
      *                            runtime-type-checking, and the key or value
@@ -857,7 +857,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
     protected abstract boolean containsEntry(K key) throws CacheException, ClassCastException;
 
     /**
-     * Get the {@link Entry} by the specified key
+     * Gets the {@link Entry} by the specified key
      *
      * @param key the key of {@link Entry}
      * @return the existed {@link Entry} associated with the given key
@@ -882,7 +882,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
     protected abstract void putEntry(ExpirableEntry<K, V> entry) throws CacheException, ClassCastException;
 
     /**
-     * Remove the specified {@link Entry} from cache.
+     * Removes the specified {@link Entry} from the cache.
      *
      * @param key the key of {@link Entry}
      * @return the removed {@link Entry} associated with the given key
@@ -902,7 +902,7 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
     protected abstract void clearEntries() throws CacheException;
 
     /**
-     * Get all keys of {@link Entry} in the {@link Cache}
+     * Gets all keys of {@link Entry} in the {@link Cache}
      *
      * @return the non-null read-only {@link Set}
      */
@@ -1018,12 +1018,12 @@ public abstract class AbstractCache<K, V> implements Cache<K, V> {
      *                            to be already expired and will not be added to the Cache.
      *                            Access or Update : If a {@link Duration#ZERO} is returned a Cache.Entry will be considered
      *                            immediately expired.
-     *                            <code>null</code> will result in no change to the previously understood expiry
+     *                            {@code null} will result in no change to the previously understood expiry
      *                            {@link Duration}.
      * @param removedExpiredEntry the expired {@link Entry} is removed or not.
-     *                            If <code>true</code>, the {@link Entry} will be removed and publish an
+     *                            If {@code true}, the {@link Entry} will be removed and publish an
      *                            {@link EventType#EXPIRED} of {@link CacheEntryEvent}.
-     * @return <code>true</code> indicates the specified {@link Entry} should be expired.
+     * @return {@code true} indicates the specified {@link Entry} should be expired.
      */
     private boolean handleExpiryPolicy(ExpirableEntry<K, V> entry, Duration duration, boolean removedExpiredEntry) {
 

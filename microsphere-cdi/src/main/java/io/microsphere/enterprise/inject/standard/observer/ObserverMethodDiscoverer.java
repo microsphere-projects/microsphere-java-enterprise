@@ -29,10 +29,10 @@ import java.util.List;
 public interface ObserverMethodDiscoverer {
 
     /**
-     * Get the all {@link ObserverMethod observer methods} from the specified bean type
+     * Gets all {@link ObserverMethod observer methods} from the specified bean type
      *
-     * @param bean     the bean instance or {@link Bean} , if it's bean instance that {@link ObserverMethod observer methods} are belongs to
-     *                 if bean is <code>null</code>, the {@link ObserverMethod observer methods}
+     * @param bean     the bean instance or {@link Bean}; if it is a bean instance, the {@link ObserverMethod observer methods} belong to it
+     *                 if bean is {@code null}, the {@link ObserverMethod observer methods}
      *                 should be static
      * @param beanType the specified bean type
      * @return non-null read-only {@link List}

@@ -101,8 +101,8 @@ public abstract class Disposers {
                                 "a single producer method or producer field!", managedBean.getBeanClass().getName());
                     }
                     if (!producerTypes.contains(parameterType)) {
-                        throw newDefinitionException("No producer method or producer field declared by the bean class[name : {}]" +
-                                        " that is assignable to the disposed parameter[type : {}] of a disposer method[{}]!",
+                        throw newDefinitionException("No producer method or producer field declared by the bean class[name: {}]" +
+                                        " that is assignable to the disposed parameter[type: {}] of a disposer method[{}]!",
                                 managedBean.getBeanClass().getName(), parameterType.getTypeName(), method.getJavaMember());
                     }
                     definedDisposerMethodTypes.addAll(parameter.getTypeClosure());

@@ -16,10 +16,10 @@
  */
 package io.microsphere.enterprise.inject.util;
 
-import io.microsphere.util.AnnotationUtils;
-
 import javax.decorator.Decorator;
 import java.lang.reflect.AnnotatedElement;
+
+import static io.microsphere.util.AnnotationUtils.isAnnotationPresent;
 
 /**
  * The utilities class for {@link Decorator}
@@ -30,6 +30,6 @@ import java.lang.reflect.AnnotatedElement;
 public abstract class Decorators {
 
     public static boolean isDecorator(AnnotatedElement annotatedElement) {
-        return AnnotationUtils.isAnnotationPresent(annotatedElement, Decorator.class);
+        return isAnnotationPresent(annotatedElement, Decorator.class);
     }
 }

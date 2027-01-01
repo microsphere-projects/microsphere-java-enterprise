@@ -31,7 +31,7 @@ public interface FallbackStorage<K, V> extends CacheLoader<K, V>, CacheWriter<K,
     Comparator<FallbackStorage> PRIORITY_COMPARATOR = new PriorityComparator();
 
     /**
-     * Get the priority of current {@link FallbackStorage}.
+     * Gets the priority of the current {@link FallbackStorage}.
      *
      * @return the less value , the more priority.
      */

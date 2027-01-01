@@ -59,8 +59,8 @@ public abstract class Events {
      * or {@link ObservesAsync}
      *
      * @param parameter {@link Parameter}
-     * @return <code>true</code> if annotated  {@link Observes} or {@link ObservesAsync},
-     * <code>false</code> otherwise.
+     * @return {@code true} if annotated {@link Observes} or {@link ObservesAsync},
+     * {@code false} otherwise.
      */
     public static boolean isObservedParameter(Parameter parameter) {
         return isAnnotationPresent(parameter, Observes.class)
@@ -100,7 +100,7 @@ public abstract class Events {
 
     /**
      * @param method
-     * @return <code>true</code> if <code>method</code> is the Observer method
+     * @return {@code true} if {@code method} is the Observer method
      * @throws DefinitionException If a method has more than one parameter annotated @Observes or @ObservesAsync
      *                             or has a parameter annotated @Disposes
      */

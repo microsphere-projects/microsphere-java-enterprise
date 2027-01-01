@@ -28,7 +28,7 @@ import javax.validation.ValidatorFactory;
 /**
  * Intercepting {@link ValidatorFactory} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ValidatorFactory
  * @since 1.0.0
  */

@@ -23,7 +23,8 @@ import javax.enterprise.inject.se.SeContainerInitializer;
 import javax.enterprise.inject.spi.Extension;
 import java.lang.annotation.Annotation;
 import java.util.Map;
-import java.util.stream.Stream;
+
+import static java.util.stream.Stream.of;
 
 
 /**
@@ -53,7 +54,7 @@ public class StandardContainerInitializer extends SeContainerInitializer {
 
     @Override
     public SeContainerInitializer addPackages(boolean scanRecursively, Class<?>... packageClasses) {
-        Package[] packages = Stream.of(packageClasses)
+        Package[] packages = of(packageClasses)
                 .map(Class::getPackage)
                 .toArray(Package[]::new);
         return addPackages(scanRecursively, packages);
@@ -78,7 +79,7 @@ public class StandardContainerInitializer extends SeContainerInitializer {
 
     @Override
     public SeContainerInitializer addExtensions(Class<? extends Extension>... extensions) {
-        return addExtensions(Stream.of(extensions)
+        return addExtensions(of(extensions)
                 .map(ClassUtils::newInstance)
                 .toArray(Extension[]::new)
         );

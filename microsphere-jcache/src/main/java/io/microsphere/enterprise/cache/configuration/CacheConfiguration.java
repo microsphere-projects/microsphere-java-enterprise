@@ -16,9 +16,6 @@
  */
 package io.microsphere.enterprise.cache.configuration;
 
-
-import io.microsphere.convert.multiple.MultiValueConverter;
-
 import javax.cache.Cache;
 import javax.cache.configuration.CacheEntryListenerConfiguration;
 import javax.cache.configuration.CompleteConfiguration;
@@ -28,10 +25,11 @@ import javax.cache.expiry.ExpiryPolicy;
 import javax.cache.integration.CacheLoader;
 import javax.cache.integration.CacheWriter;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static io.microsphere.convert.Converter.convertIfPossible;
+import static io.microsphere.convert.multiple.MultiValueConverter.convertIfPossible;
 import static java.util.Collections.emptyList;
+import static java.util.stream.Collectors.toList;
 
 /**
  * Java Caching Configuration
@@ -103,19 +101,19 @@ public interface CacheConfiguration extends CompleteConfiguration {
     String EXPIRY_POLICY_FACTORY_PROPERTY_NAME = CACHE_PROPERTY_PREFIX + "expiry-policy.factory";
 
     /**
-     * Get the string representing property value via the specified name
+     * Gets the string representing the property value via the specified name
      *
      * @param propertyName the name of property
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     String getProperty(String propertyName);
 
     /**
-     * Get the string representing property value via the specified name
+     * Gets the string representing the property value via the specified name
      *
      * @param propertyName the name of property
      * @param defaultValue the default value
-     * @return <code>defaultValue</code> if not found
+     * @return {@code defaultValue} if not found
      */
     default String getProperty(String propertyName, String defaultValue) {
         String propertyValue = getProperty(propertyName);
@@ -123,11 +121,11 @@ public interface CacheConfiguration extends CompleteConfiguration {
     }
 
     /**
-     * Get the specified-type property value via the specified name
+     * Gets the specified-type property value via the specified name
      *
      * @param propertyName the name of property
      * @param propertyType the type of property value
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     default <T> T getProperty(String propertyName, Class<T> propertyType) {
         String propertyValue = getProperty(propertyName);
@@ -135,12 +133,12 @@ public interface CacheConfiguration extends CompleteConfiguration {
     }
 
     /**
-     * Get the specified-type property value via the specified name
+     * Gets the specified-type property value via the specified name
      *
      * @param propertyName the name of property
      * @param propertyType the type of property value
      * @param defaultValue the default value
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     default <T> T getProperty(String propertyName, Class<T> propertyType, T defaultValue) {
         T propertyValue = getProperty(propertyName, propertyType);
@@ -185,11 +183,11 @@ public interface CacheConfiguration extends CompleteConfiguration {
     @Override
     default Iterable<CacheEntryListenerConfiguration> getCacheEntryListenerConfigurations() {
         String propertyValue = getProperty(ENTRY_LISTENER_CONFIGURATIONS_PROPERTY_NAME);
-        List<Class> configurationClasses = MultiValueConverter.convertIfPossible(propertyValue, List.class, Class.class);
+        List<Class> configurationClasses = convertIfPossible(propertyValue, List.class, Class.class);
         return configurationClasses == null ? emptyList() :
-                (List<CacheEntryListenerConfiguration>) configurationClasses.stream()
-                        .map(this::unwrap)
-                        .collect(Collectors.toList());
+                configurationClasses.stream()
+                        .map(clazz -> (CacheEntryListenerConfiguration) unwrap(clazz))
+                        .collect(toList());
     }
 
     @Override

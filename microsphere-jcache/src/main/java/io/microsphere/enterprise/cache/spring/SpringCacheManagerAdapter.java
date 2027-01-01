@@ -18,15 +18,15 @@ package io.microsphere.enterprise.cache.spring;
 
 import io.microsphere.enterprise.cache.configuration.CacheConfiguration;
 import io.microsphere.enterprise.cache.configuration.PropertiesCacheConfiguration;
-import io.microsphere.lang.function.Streams;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 
-import javax.cache.Caching;
 import java.util.Collection;
-import java.util.stream.Collectors;
 
+import static io.microsphere.lang.function.Streams.stream;
 import static java.util.Objects.requireNonNull;
+import static java.util.stream.Collectors.toList;
+import static javax.cache.Caching.getCachingProvider;
 
 /**
  * Spring {@link CacheManager} adapter based on Java Caching
@@ -40,7 +40,7 @@ public class SpringCacheManagerAdapter implements CacheManager {
     private final javax.cache.CacheManager cacheManager;
 
     public SpringCacheManagerAdapter() {
-        this(Caching.getCachingProvider().getCacheManager());
+        this(getCachingProvider().getCacheManager());
     }
 
     public SpringCacheManagerAdapter(javax.cache.CacheManager cacheManager) {
@@ -55,7 +55,7 @@ public class SpringCacheManagerAdapter implements CacheManager {
     }
 
     /**
-     * Get Java {@link javax.cache.Cache} instance.
+     * Gets the Java {@link javax.cache.Cache} instance.
      *
      * @param name the name of {@link javax.cache.Cache }
      * @return non-null
@@ -71,7 +71,7 @@ public class SpringCacheManagerAdapter implements CacheManager {
 
     @Override
     public Collection<String> getCacheNames() {
-        return Streams.stream(cacheManager.getCacheNames())
-                .collect(Collectors.toList());
+        return stream(cacheManager.getCacheNames())
+                .collect(toList());
     }
 }

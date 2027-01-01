@@ -30,11 +30,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executor;
-import java.util.concurrent.ForkJoinPool;
 
 import static java.util.Arrays.asList;
 import static java.util.Collections.singleton;
 import static java.util.Collections.unmodifiableMap;
+import static java.util.concurrent.ForkJoinPool.commonPool;
 
 /**
  * The adapter of {@link ConditionalCacheEntryEventListener} based on {@link CacheEntryListenerConfiguration}
@@ -161,7 +161,7 @@ public class CacheEntryEventListenerAdapter<K, V> implements ConditionalCacheEnt
         if (configuration.isSynchronous()) {
             executor = Runnable::run;
         } else {
-            executor = ForkJoinPool.commonPool();
+            executor = commonPool();
         }
         return executor;
     }

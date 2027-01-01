@@ -69,7 +69,7 @@ public class TestCacheEntryListener<K, V> implements CacheEntryCreatedListener<K
 
     private void handleEvent(String source, CacheEntryEvent<? extends K, ? extends V> event) {
         this.cacheEntryEvent = (CacheEntryEvent<K, V>) event;
-        System.out.printf("[Thread : %s] %s - %s\n", Thread.currentThread().getName(), source, event);
+        System.out.printf("[Thread: %s] %s - %s\n", Thread.currentThread().getName(), source, event);
     }
 
     public CacheEntryEvent<K, V> getCacheEntryEvent() {

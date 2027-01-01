@@ -37,7 +37,7 @@ public interface InterceptorBindingAttributeFilter extends Predicate<Method> {
     /**
      * @param attributeMethod the attribute method declared in the
      *                        {@link InterceptorBinding interceptor binding}
-     * @return <code>true</code> if attribute method is accepted, <code>false</code> otherwise
+     * @return {@code true} if attribute method is accepted, {@code false} otherwise
      */
     boolean accept(Method attributeMethod);
 

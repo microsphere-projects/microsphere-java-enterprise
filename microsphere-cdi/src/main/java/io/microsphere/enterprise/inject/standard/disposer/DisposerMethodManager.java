@@ -33,7 +33,7 @@ import static io.microsphere.enterprise.inject.util.Beans.getBeanTypes;
 import static io.microsphere.lang.function.ThrowableAction.execute;
 
 /**
- * Disposer {@link Method} Mananger
+ * Disposer {@link Method} Manager
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0

@@ -16,12 +16,9 @@
  */
 package io.microsphere.enterprise.interceptor;
 
-
-import io.microsphere.lang.Prioritized;
-
-import java.util.Arrays;
-
+import static io.microsphere.lang.Prioritized.COMPARATOR;
 import static io.microsphere.util.ServiceLoaderUtils.loadServices;
+import static java.util.Arrays.sort;
 
 /**
  * The tagging interface that all {@link javax.interceptor.Interceptor @Interceptor} class should implement.
@@ -39,7 +36,7 @@ public interface Interceptor {
     static Interceptor[] loadInterceptors() {
         Class<Interceptor> interceptorClass = Interceptor.class;
         Interceptor[] interceptors = loadServices(interceptorClass, interceptorClass.getClassLoader());
-        Arrays.sort(interceptors, Prioritized.COMPARATOR);
+        sort(interceptors, COMPARATOR);
         return interceptors;
     }
 }

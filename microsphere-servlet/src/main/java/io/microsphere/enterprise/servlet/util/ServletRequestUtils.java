@@ -27,14 +27,30 @@ import javax.servlet.ServletRequest;
  * @see ServletRequest
  * @since 1.0.0
  */
-public class ServletRequestUtils extends BaseUtils {
+public abstract class ServletRequestUtils extends BaseUtils {
 
+    /**
+     * Gets the attribute value of the given {@link ServletRequest}.
+     *
+     * @param request       the {@link ServletRequest}, may be {@code null}
+     * @param attributeName the attribute name
+     * @param <T>           the type of the attribute value
+     * @return the attribute value, or {@code null} if the request is {@code null} or the attribute is absent
+     */
+    @SuppressWarnings("unchecked")
     public static <T> T getAttribute(ServletRequest request, String attributeName) {
-        return (T) request.getAttribute(attributeName);
+        return request == null ? null : (T) request.getAttribute(attributeName);
     }
 
+    /**
+     * Sets the attribute value to the given {@link ServletRequest}.
+     *
+     * @param request        the {@link ServletRequest}
+     * @param attributeName  the attribute name
+     * @param attributeValue the attribute value
+     */
     public static void setAttribute(ServletRequest request, String attributeName, Object attributeValue) {
-        if (attributeName == null || attributeValue == null) {
+        if (request == null || attributeName == null || attributeValue == null) {
             return;
         }
         request.setAttribute(attributeName, attributeValue);

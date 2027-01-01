@@ -30,7 +30,7 @@ import io.microsphere.enterprise.inject.standard.beans.interceptor.InterceptorBe
 import io.microsphere.enterprise.inject.standard.beans.producer.ProducerBean;
 import io.microsphere.enterprise.inject.standard.beans.producer.ProducerFieldBean;
 import io.microsphere.enterprise.inject.standard.beans.producer.ProducerMethodBean;
-import io.microsphere.enterprise.inject.standard.context.mananger.ContextManager;
+import io.microsphere.enterprise.inject.standard.context.manager.ContextManager;
 import io.microsphere.enterprise.inject.standard.disposer.DisposerMethodManager;
 import io.microsphere.enterprise.inject.standard.event.ProcessAnnotatedTypeEvent;
 import io.microsphere.enterprise.inject.standard.event.ProcessBeanAttributesEvent;
@@ -144,11 +144,11 @@ public class StandardBeanManager implements BeanManager, Instance<Object> {
      * An archive which doesn’t contain a beans.xml file can’t be discovered as an implicit bean archive unless:
      *
      * <ul>
-     *     <li>the application is launched with system property <code>"javax.enterprise.inject.scan.implicit"</code>
-     *     set to <code>true</code>
+     *     <li>the application is launched with system property {@code "javax.enterprise.inject.scan.implicit"}
+     *     set to {@code true}
      *     </li>
      *     <li>the container was initialized with a map containing an entry parameter with
-     *      <code>"javax.enterprise.inject.scan.implicit"</code> as key and Boolean.TRUE as value.</li>
+     *      {@code "javax.enterprise.inject.scan.implicit"} as key and Boolean.TRUE as value.</li>
      * </ul>
      */
     public static final String SCAN_IMPLICIT_PROPERTY_NAME = "javax.enterprise.inject.scan.implicit";

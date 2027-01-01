@@ -38,7 +38,7 @@ public interface BeansReader {
      *
      * @param beansXMLResource the URL represents the {@link #BEANS_XML_RESOURCE_NAME Beans XML resource}
      * @param classLoader      the specified {@link ClassLoader}
-     * @return <code>null</code> if the resource is an empty file, or
+     * @return {@code null} if the resource is an empty file, or
      * {@link Beans} instance parsed from {@link #BEANS_XML_RESOURCE_NAME "META-INF/beans.xml"} {@link Beans}
      * @throws IOException
      */

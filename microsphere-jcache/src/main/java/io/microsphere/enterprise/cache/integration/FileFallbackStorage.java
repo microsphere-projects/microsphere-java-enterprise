@@ -63,7 +63,7 @@ public class FileFallbackStorage extends AbstractFallbackStorage<Object, Object>
              ObjectInputStream objectInputStream = new ObjectInputStream(inputStream)) {
             value = objectInputStream.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            logger.severe(format("The deserialization of value[%s] is failed, caused by :%s",
+            logger.severe(format("The deserialization of value[%s] is failed, caused by: %s",
                     value, e.getMessage()));
         }
         return value;
@@ -84,7 +84,7 @@ public class FileFallbackStorage extends AbstractFallbackStorage<Object, Object>
         ) {
             objectOutputStream.writeObject(value);
         } catch (IOException e) {
-            logger.severe(format("The serialization of value[%s] is failed, caused by :%s", value, e.getMessage()));
+            logger.severe(format("The serialization of value[%s] is failed, caused by: %s", value, e.getMessage()));
         }
     }
 
@@ -110,7 +110,7 @@ public class FileFallbackStorage extends AbstractFallbackStorage<Object, Object>
 
     private void makeCacheFallbackDirectory() {
         if (!CACHE_FALLBACK_DIRECTORY.exists() && !CACHE_FALLBACK_DIRECTORY.mkdirs()) {
-            throw new RuntimeException(format("The fallback directory[path:%s] can't be created!"));
+            throw new RuntimeException(format("The fallback directory[path:%s] can't be created!", CACHE_FALLBACK_DIRECTORY.getAbsolutePath()));
         }
     }
 }

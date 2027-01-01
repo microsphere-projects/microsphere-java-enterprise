@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.microsphere.enterprise.inject.standard.context.mananger;
+package io.microsphere.enterprise.inject.standard.context.manager;
 
 import io.microsphere.enterprise.inject.standard.context.AbstractContext;
 import io.microsphere.enterprise.inject.util.Scopes;

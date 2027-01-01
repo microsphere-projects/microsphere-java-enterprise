@@ -152,11 +152,11 @@ public abstract class AbstractCacheManager implements CacheManager {
                 if (!currentConfiguration.getKeyType().isAssignableFrom(configuration.getKeyType()) ||
                         !configuration.getValueType().isAssignableFrom(configuration.getValueType())) {
                     String message = format("The specified key[%s] and/or value[%s] types are incompatible with " +
-                                    "the configured cache[key : %s , value : %s]",
+                                    "the configured cache[key: %s, value: %s]",
                             configuration.getKeyType(),
                             configuration.getValueType(),
                             currentConfiguration.getKeyType(),
-                            configuration.getValueType());
+                            currentConfiguration.getValueType());
                     throw new ClassCastException(message);
                 }
             }

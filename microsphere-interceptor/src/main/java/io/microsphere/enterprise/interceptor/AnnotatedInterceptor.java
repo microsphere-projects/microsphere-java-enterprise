@@ -30,14 +30,14 @@ import java.lang.annotation.Target;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import static io.microsphere.enterprise.interceptor.util.InterceptorUtils.INTERCEPTOR_ANNOTATION_TYPE;
 import static io.microsphere.enterprise.interceptor.util.InterceptorUtils.resolveInterceptorBinding;
 import static io.microsphere.reflect.TypeUtils.resolveTypeArguments;
 import static java.lang.String.format;
+import static java.util.Arrays.stream;
+import static java.util.logging.Level.SEVERE;
 
 /**
  * The abstract annotated {@link javax.interceptor.Interceptor @Interceptor} class
@@ -197,7 +197,7 @@ public abstract class AnnotatedInterceptor<A extends Annotation> implements Inte
     }
 
     /**
-     * Get the type of {@link Annotation} annotated by {@link InterceptorBindings}
+     * Gets the type of {@link Annotation} annotated by {@link InterceptorBindings}
      *
      * @param interceptorClass
      * @return non-null
@@ -217,7 +217,7 @@ public abstract class AnnotatedInterceptor<A extends Annotation> implements Inte
                     interceptorBindingType = annotationType;
                     break;
                 } else {
-                    if (logger.isLoggable(Level.SEVERE)) {
+                    if (logger.isLoggable(SEVERE)) {
                         logger.severe(format("The annotationType[%s] should annotate %s",
                                 typeArgument.getName(),
                                 InterceptorBindings.class.getName()));
@@ -254,7 +254,7 @@ public abstract class AnnotatedInterceptor<A extends Annotation> implements Inte
 
         Target target = annotationType.getAnnotation(Target.class);
         ElementType[] elementTypes = target.value();
-        if (Arrays.stream(elementTypes).anyMatch(ElementType.TYPE::equals)) {
+        if (stream(elementTypes).anyMatch(ElementType.TYPE::equals)) {
             if (!getClass().isAnnotationPresent(annotationType)) {
                 throw new IllegalArgumentException(format("The @%s must be annotated on the type[%s]!",
                         annotationType.getName(), getClass().getName()));

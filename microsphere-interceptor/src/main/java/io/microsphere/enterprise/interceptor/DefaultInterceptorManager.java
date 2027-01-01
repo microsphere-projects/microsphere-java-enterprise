@@ -16,9 +16,7 @@
  */
 package io.microsphere.enterprise.interceptor;
 
-
 import io.microsphere.enterprise.interceptor.util.InterceptorUtils;
-import io.microsphere.util.PriorityComparator;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
@@ -45,6 +43,7 @@ import static io.microsphere.enterprise.interceptor.util.InterceptorUtils.search
 import static io.microsphere.enterprise.interceptor.util.InterceptorUtils.sortInterceptors;
 import static io.microsphere.util.AnnotationUtils.findAnnotation;
 import static io.microsphere.util.AnnotationUtils.isMetaAnnotation;
+import static io.microsphere.util.PriorityComparator.INSTANCE;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singleton;
 import static java.util.Collections.unmodifiableList;
@@ -86,7 +85,7 @@ public class DefaultInterceptorManager implements InterceptorManager {
 
     public DefaultInterceptorManager() {
         this.interceptorBindingTypes = new HashSet<>();
-        this.interceptorInfoRepository = new TreeMap<>(PriorityComparator.INSTANCE);
+        this.interceptorInfoRepository = new TreeMap<>(INSTANCE);
         this.bindingInterceptors = new HashMap<>();
         this.executableInterceptorClasses = new HashMap<>();
         this.interceptorRepository = new HashMap<>();
@@ -132,7 +131,7 @@ public class DefaultInterceptorManager implements InterceptorManager {
     }
 
     private void registerInterceptor(InterceptorBindings interceptorBindings, Object interceptor) {
-        SortedSet<Object> interceptors = bindingInterceptors.computeIfAbsent(interceptorBindings, t -> new TreeSet<>(PriorityComparator.INSTANCE));
+        SortedSet<Object> interceptors = bindingInterceptors.computeIfAbsent(interceptorBindings, t -> new TreeSet<>(INSTANCE));
         interceptors.add(interceptor);
     }
 

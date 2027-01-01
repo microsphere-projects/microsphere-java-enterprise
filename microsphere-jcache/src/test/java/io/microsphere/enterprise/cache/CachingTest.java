@@ -25,9 +25,9 @@ import javax.cache.Caching;
 import javax.cache.configuration.MutableConfiguration;
 import javax.cache.spi.CachingProvider;
 import java.io.IOException;
-import java.net.URI;
 
 import static io.microsphere.enterprise.cache.configuration.ConfigurationUtils.cacheEntryListenerConfiguration;
+import static java.net.URI.create;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
@@ -42,7 +42,7 @@ public class CachingTest {
     @Test
     public void testSampleInMemory() throws IOException {
         CachingProvider cachingProvider = Caching.getCachingProvider();
-        CacheManager cacheManager = cachingProvider.getCacheManager(URI.create("in-memory://localhost/"), null);
+        CacheManager cacheManager = cachingProvider.getCacheManager(create("in-memory://localhost/"), null);
         // configure the cache
         MutableConfiguration<String, Integer> config =
                 new MutableConfiguration<String, Integer>()
@@ -74,7 +74,7 @@ public class CachingTest {
     @Test
     public void testSampleRedis() {
         CachingProvider cachingProvider = Caching.getCachingProvider();
-        CacheManager cacheManager = cachingProvider.getCacheManager(URI.create("redis://127.0.0.1:6379/"), null);
+        CacheManager cacheManager = cachingProvider.getCacheManager(create("redis://127.0.0.1:6379/"), null);
         // configure the cache
         MutableConfiguration<String, Integer> config =
                 new MutableConfiguration<String, Integer>()

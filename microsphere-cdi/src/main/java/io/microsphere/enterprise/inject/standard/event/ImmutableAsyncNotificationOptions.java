@@ -18,7 +18,8 @@ package io.microsphere.enterprise.inject.standard.event;
 
 import javax.enterprise.event.NotificationOptions;
 import java.util.concurrent.Executor;
-import java.util.concurrent.ForkJoinPool;
+
+import static java.util.concurrent.ForkJoinPool.commonPool;
 
 /**
  * Immutable {@link NotificationOptions} under Async
@@ -35,7 +36,7 @@ public class ImmutableAsyncNotificationOptions implements NotificationOptions {
 
     @Override
     public Executor getExecutor() {
-        return ForkJoinPool.commonPool();
+        return commonPool();
     }
 
     @Override

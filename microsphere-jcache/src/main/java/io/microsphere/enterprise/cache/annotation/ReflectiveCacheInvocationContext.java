@@ -91,8 +91,8 @@ public class ReflectiveCacheInvocationContext<A extends Annotation> extends Refl
         try {
             instance = cls.newInstance();
         } catch (InstantiationException | IllegalAccessException e) {
-            throw new IllegalArgumentException(format("The class[%s] must contain a public non-argument constructor"
-                    , cls.getName()));
+            throw new IllegalArgumentException(format("The class[%s] must contain a public non-argument constructor",
+                    cls.getName()));
         }
         return instance;
     }

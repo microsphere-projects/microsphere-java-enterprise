@@ -17,8 +17,8 @@
 package io.microsphere.enterprise.interceptor.jdk;
 
 import io.microsphere.enterprise.interceptor.ComponentEnhancer;
-import io.microsphere.util.ClassLoaderUtils;
 
+import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static java.lang.reflect.Proxy.newProxyInstance;
 
 /**
@@ -31,7 +31,7 @@ public class DynamicProxyComponentEnhancer implements ComponentEnhancer {
 
     @Override
     public <T> T enhance(T source, Class<? super T> componentClass, Object... defaultInterceptors) {
-        ClassLoader classLoader = ClassLoaderUtils.getDefaultClassLoader();
+        ClassLoader classLoader = getDefaultClassLoader();
         return (T) newProxyInstance(classLoader, new Class[]{componentClass}, new InvocationHandlerAdapter(source, defaultInterceptors));
     }
 }

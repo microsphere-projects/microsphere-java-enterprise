@@ -21,10 +21,10 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static io.microsphere.collection.SetUtils.asSet;
+import static java.util.stream.Collectors.toList;
 
 /**
  * The composite {@link InterceptorBindingInfo} instance
@@ -88,13 +88,13 @@ public class InterceptorBindings implements Iterable<InterceptorBindingInfo> {
     private Set<InterceptorBindingInfo> asInterceptorBindings(Collection<Annotation> interceptorBindings) {
         return asSet(sortedStream(interceptorBindings)
                 .map(InterceptorBindingInfo::new)
-                .collect(Collectors.toList()));
+                .collect(toList()));
     }
 
     private Set<Class<? extends Annotation>> asInterceptorBindingTypes(Collection<Annotation> interceptorBindings) {
         return asSet(sortedStream(interceptorBindings)
                 .map(Annotation::annotationType)
-                .collect(Collectors.toList()));
+                .collect(toList()));
     }
 
     private Stream<Annotation> sortedStream(Collection<Annotation> interceptorBindings) {

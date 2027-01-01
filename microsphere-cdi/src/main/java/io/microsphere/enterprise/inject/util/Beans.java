@@ -152,10 +152,10 @@ public abstract class Beans {
     }
 
     /**
-     * Get the bean name from {@link Named} annotation
+     * Gets the bean name from the {@link Named} annotation
      *
      * @param annotatedElement the element annotated {@link Named}
-     * @return {@link Named#value()} if {@link Named} annotated, <code>null</code> otherwise.
+     * @return {@link Named#value()} if {@link Named} annotated, {@code null} otherwise.
      */
     public static String getAnnotatedBeanName(AnnotatedElement annotatedElement) {
         Named named = findQualifier(annotatedElement, Named.class);
@@ -244,7 +244,7 @@ public abstract class Beans {
      * </ul>
      *
      * @param beanClass the type of Bean
-     * @return <code>true</code> if bean type cannot be proxied by the container:
+     * @return {@code true} if bean type cannot be proxied by the container:
      * * <ul>
      * *     <li>classes which don’t have a non-private constructor with no parameters</li>
      * *     <li>classes which are declared final</li>
@@ -305,18 +305,18 @@ public abstract class Beans {
     public static void validateManagedBeanType(Class<?> managedBeanClass) throws DefinitionException {
         InterceptorManager interceptorManager = getInstance(managedBeanClass.getClassLoader());
         if (interceptorManager.isInterceptorClass(managedBeanClass) && isDecorator(managedBeanClass)) {
-            throwDefinitionException("The managed bean [class : {}] must not annotate with both {} and {}",
+            throwDefinitionException("The managed bean [class: {}] must not annotate with both {} and {}",
                     managedBeanClass.getName(), Interceptor.class.getName(), Decorator.class.getName());
         }
 
         Set<Field> nonStaticPublicFields = getAllFields(managedBeanClass, MemberUtils::isNonStatic);
         if (!nonStaticPublicFields.isEmpty() && !isAnnotatedDependent(managedBeanClass)) {
-            throwDefinitionException("The managed bean [class : {}] has a non-static public field, it must have scope @{}!",
+            throwDefinitionException("The managed bean [class: {}] has a non-static public field, it must have scope @{}!",
                     managedBeanClass.getName(), Dependent.class.getName());
         }
 
         if (isGenericClass(managedBeanClass) && !isAnnotatedDependent(managedBeanClass)) {
-            throwDefinitionException("The managed bean [class : {}] is a generic type, it must have scope @{}!",
+            throwDefinitionException("The managed bean [class: {}] is a generic type, it must have scope @{}!",
                     managedBeanClass.getName(),
                     Dependent.class.getName());
         }

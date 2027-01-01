@@ -39,7 +39,7 @@ public class InterceptorBindingInfo {
     private final Class<? extends Annotation> declaredAnnotationType;
 
     /**
-     * If <code>true</code>, the declared annotation does not annotate {@link InterceptorBinding}
+     * If {@code true}, the declared annotation does not annotate {@link InterceptorBinding}
      */
     private final boolean synthetic;
 

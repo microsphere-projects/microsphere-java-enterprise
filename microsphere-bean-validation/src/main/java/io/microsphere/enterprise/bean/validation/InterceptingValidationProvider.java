@@ -21,12 +21,13 @@ import javax.validation.ValidatorFactory;
 import javax.validation.spi.BootstrapState;
 import javax.validation.spi.ConfigurationState;
 import javax.validation.spi.ValidationProvider;
-import java.util.ServiceLoader;
+
+import static java.util.ServiceLoader.load;
 
 /**
  * Intercepting {@link ValidationProvider}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ValidationProvider
  * @since 1.0.0
  */
@@ -42,7 +43,7 @@ class InterceptingValidationProvider<T extends Configuration<T>> implements Vali
     }
 
     private Iterable<ValidationInterceptor> loadValidationInterceptors() {
-        return ServiceLoader.load(ValidationInterceptor.class);
+        return load(ValidationInterceptor.class);
     }
 
     @Override
